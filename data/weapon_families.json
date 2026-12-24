@@ -1,0 +1,11 @@
+[
+["mg", "Ametralladoras", "Precisión para limpiar cubiertas antes de abordar. Alcance óptimo de 200 m; más lejos el daño cae hasta el 10 %.", "n250717"],
+["fl", "Escopetas (Flak Cannon)", "Daño brutal de cerca: alcance máximo de 120 m.", "n250821"],
+["gl", "Lanzagranadas", "Daño en área; el proyectil estalla al tocar el agua. Alcance de 1000 m desde julio de 2025.", "n250717"],
+["ca", "Cañones", "Largo alcance y mucho daño por impacto; giran despacio y gastan mucha energía.", "storm"],
+["ro", "Lanzacohetes", "Largo alcance. Desde diciembre de 2026 gastan entre un 67 y un 75 % menos de energía por disparo.", "n1216"],
+["to", "Lanzatorpedos", "Un torpedo guiado, alcance de 700 m. Se montan en el costado, como las protecciones.", "n1216"],
+["ra", "Arietes", "Daño al chocar. Van en el espacio de proa.", "wW"],
+["sa", "Sierras", "Daño continuo mientras dura el contacto. Van en el espacio de proa.", "wW"],
+["es", "Especiales", "Armas únicas de jefes y armadas Atman.", "n250812"]
+]

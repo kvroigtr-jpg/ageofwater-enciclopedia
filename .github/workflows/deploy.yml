@@ -1,0 +1,50 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    name: Comprobar datos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validar los datos y regenerar la web
+        run: python3 scripts/build.py
+      - name: Confirmar que index.html y la procedencia están al día
+        run: git diff --exit-code --stat -- index.html docs/provenance.md
+      - name: Reunir los archivos públicos
+        run: |
+          mkdir _site
+          cp index.html LICENSE _site/
+          cp -r licenses _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publicar:
+    name: Publicar
+    if: github.event_name != 'pull_request'
+    needs: comprobar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: pages

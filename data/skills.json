@@ -1,0 +1,6 @@
+[
+["Prioridades del capitán", ["Capitán de barco: rango II en nivel 7, III en 15, IV en 20 y V en 27.", "Abordaje: niveles 8, 15 y 25 (dificultad fácil, media y máxima).", "Maestro de equipamiento: niveles 6, 11, 14, 18 y 30. Ahora da 3, 6, 9, 12 y 15 de energía por rango de casco.", "Experto en casco metálico: niveles 8, 16 y 24; cada nivel suma un 20 % de durabilidad."], [["C", "wC"], ["O", "n250925"], ["O", "storm"]]],
+["Artilleros (Kitty, Shaya, Lin)", ["Especialízate en el arma que montes: +10 % de daño por nivel, hasta +50 %.", "Mano ligera: recarga hasta un 25 % más rápida.", "Técnico de garaje: +10 a +50 % de daño si el arma es de rango inferior al casco. Hace rentables las armas de rango IV en un barco de rango V."], [["A", "wC"]]],
+["Reparadores (Jack, Batir, Aymara)", ["Control de daños: hasta +50 % de velocidad de reparación, el doble si hay fuga.", "Merodeador: conserva más equipo al abordar. Es la clave para farmear escudos.", "Recolector de basura: hasta un 25 % más de recursos al clasificar."], [["A", "wC"], ["A", "tChe"]]],
+["Artesanos (Kichiro, Paul)", ["Maestro de equipamiento: ahora da 3 de energía por rango de casco.", "Parche de blindaje: hasta +50 % de velocidad.", "Maestro de abordaje conserva la durabilidad del equipo capturado, pero no mejora lo que sacas al desmontar."], [["O", "n250925"], ["A", "tChe"]]]
+]

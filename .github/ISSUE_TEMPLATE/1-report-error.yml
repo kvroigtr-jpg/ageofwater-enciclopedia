@@ -1,0 +1,44 @@
+name: Dato incorrecto o fallo de la web / Wrong data or bug
+description: Algo no cuadra con el juego o la web no funciona
+title: "[Error] "
+labels: [error, pendiente-de-verificar]
+body:
+  - type: markdown
+    attributes:
+      value: "Toda aportación entra como **pendiente de verificar** hasta que se contraste. / Every submission starts as *pending verification*."
+  - type: input
+    id: dato
+    attributes:
+      label: "Qué falla / What is wrong"
+      placeholder: "Ej.: la velocidad de la Burdock"
+    validations: {required: true}
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: "Descripción / Description"
+      placeholder: "Qué pone, qué debería poner. Si falla la web, qué navegador usas"
+    validations: {required: true}
+  - type: input
+    id: fuente
+    attributes:
+      label: "Fuente / Source"
+      placeholder: "Enlace, o «lo he visto en el juego»"
+    validations: {required: true}
+  - type: input
+    id: fecha
+    attributes:
+      label: "Fecha de comprobación / Date checked"
+      placeholder: "Ej.: 24/12/2026"
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: "Versión del juego / Game version"
+      placeholder: "Ej.: 1.0.229. Sale en el menú principal"
+    validations: {required: false}
+  - type: textarea
+    id: prueba
+    attributes:
+      label: "Captura o evidencia / Screenshot or evidence"
+      placeholder: "Arrastra aquí la imagen"
+    validations: {required: false}

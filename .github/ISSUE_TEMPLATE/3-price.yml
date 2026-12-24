@@ -1,0 +1,56 @@
+name: Precio o existencias / Price or stock
+description: Lo que compra o vende un comerciante
+title: "[Precio] "
+labels: [precio, pendiente-de-verificar]
+body:
+  - type: markdown
+    attributes:
+      value: "Toda aportación entra como **pendiente de verificar** hasta que se contraste. / Every submission starts as *pending verification*."
+  - type: input
+    id: dato
+    attributes:
+      label: "Comerciante y material / Trader and item"
+      placeholder: "Ej.: Taller del Sur, tela"
+    validations: {required: true}
+  - type: input
+    id: precio
+    attributes:
+      label: "Precio en corchos / Price in corks"
+      placeholder: "Ej.: 14"
+    validations: {required: true}
+  - type: input
+    id: sentido
+    attributes:
+      label: "¿Te lo vende o te lo compra? / Buying or selling?"
+      placeholder: "Ej.: lo vende; quedaban 30"
+    validations: {required: true}
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: "Descripción / Description"
+      placeholder: "En línea o sin conexión, y cualquier detalle"
+    validations: {required: false}
+  - type: input
+    id: fuente
+    attributes:
+      label: "Fuente / Source"
+      placeholder: "Enlace, o «lo he visto en el juego»"
+    validations: {required: true}
+  - type: input
+    id: fecha
+    attributes:
+      label: "Fecha de comprobación / Date checked"
+      placeholder: "Ej.: 24/12/2026"
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: "Versión del juego / Game version"
+      placeholder: "Ej.: 1.0.229. Sale en el menú principal"
+    validations: {required: false}
+  - type: textarea
+    id: prueba
+    attributes:
+      label: "Captura o evidencia / Screenshot or evidence"
+      placeholder: "Arrastra aquí la imagen"
+    validations: {required: false}

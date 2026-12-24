@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enciclopedia Age of Water (no oficial)</title>
+<meta name="description" content="Enciclopedia comunitaria y no oficial de Age of Water: materiales, comerciantes, barcos, armas, mapa y recetas, con la fuente de cada dato.">
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--bg:#04121a;--deep:#071c26;--pan:rgba(17,58,71,.42);--pan2:rgba(28,84,98,.5);--ln:rgba(108,196,204,.2);--ln2:rgba(108,196,204,.42);--ink:#e3f2f1;--mut:#9dbfc2;--tq:#35dcc4;--cy:#74d2ff;--rust:#f0996b;--sand:#ecd07f;--gry:#a9b7ba;--h:'Saira Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(1100px 600px at 78% -10%,#0d4451 0,transparent 65%),linear-gradient(180deg,#06202b,#03101a 70%);background-attachment:fixed;color:var(--ink);font:16px/1.5 'Barlow',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--h);font-weight:600;line-height:1.1;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(30px,4vw,46px)}h2{font-size:27px;margin:0 0 12px}h3{font-size:20px}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--cy)}ul,ol{margin:0;padding-left:20px}li{margin:4px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--tq);outline-offset:2px;border-radius:4px}
+input,select,textarea{background:#062029;border:1px solid var(--ln2);border-radius:8px;padding:9px 11px;min-height:42px;width:100%}
+input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--tq);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* estructura */
+#side{position:fixed;inset:0 auto 0 0;width:236px;background:rgba(3,18,26,.86);border-right:1px solid var(--ln);display:flex;flex-direction:column;z-index:30;backdrop-filter:blur(10px)}
+#brand{padding:18px 18px 12px;font:600 23px/1 var(--h);display:flex;gap:10px;align-items:center}
+#brand small{display:block;font:400 13px/1.3 'Barlow',sans-serif;color:var(--mut);margin-top:3px}
+#nav{overflow-y:auto;padding:4px 10px 18px;flex:1}
+#nav a{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:8px;color:var(--mut);text-decoration:none;min-height:40px;border:1px solid transparent;transition:background .18s,color .18s}
+#nav a:hover{background:var(--pan);color:var(--ink)}
+#nav a[aria-current]{background:linear-gradient(90deg,rgba(53,220,196,.2),rgba(53,220,196,.04));color:#fff;border-color:rgba(53,220,196,.35)}
+#nav svg,.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#wrap{margin-left:236px}
+#top{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;padding:12px clamp(16px,3vw,36px);background:rgba(4,20,28,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+#menu{display:none;padding:10px;border:1px solid var(--ln2);border-radius:8px}
+.sbox{position:relative;flex:1;max-width:640px}
+.sbox input{padding-left:40px}
+.sbox>svg{position:absolute;left:12px;top:11px;color:var(--tq);pointer-events:none}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#072833;border:1px solid var(--ln2);border-radius:10px;max-height:min(60vh,460px);overflow:auto;z-index:50;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.sug:empty{display:none}
+.sug button{display:flex;gap:11px;align-items:center;width:100%;padding:8px 12px;border-bottom:1px solid var(--ln)}
+.sug button:hover,.sug button.on{background:var(--pan2)}
+.sug small{color:var(--mut);display:block;line-height:1.3}
+#main{padding:26px clamp(16px,3vw,36px) 90px;max-width:1500px;margin:auto}
+.head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.head p{color:var(--mut);margin:6px 0 0}
+.chk{font-size:14px;color:var(--mut)}
+section.b{margin:34px 0}
+/* piezas */
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w,270px)),1fr))}
+.p{background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:border-color .18s,transform .18s,background .18s}
+.card:hover{border-color:var(--ln2);background:var(--pan2);transform:translateY(-2px)}
+.card>button.op{display:flex;flex-direction:column;flex:1;width:100%}
+.card .in{padding:13px 14px 14px;width:100%}
+.card h3{margin-right:30px}
+.card small,.sm{color:var(--mut);font-size:14px;line-height:1.4}
+.ph{aspect-ratio:16/9;background:#0a3340 center/cover;width:100%;display:grid;place-items:center;color:rgba(116,210,255,.35)}
+.ph svg{width:84px;height:84px;stroke-width:.8}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px}
+.at{flex:none;width:var(--s,56px);height:var(--s,56px);border-radius:8px;background-color:#0a3340;background-size:calc(var(--s,56px)*var(--ac)) auto;border:1px solid var(--ln);display:grid;place-items:center;color:var(--tq);font:600 17px var(--h)}
+.fav{position:absolute;right:6px;top:6px;padding:8px;color:#fff;z-index:2;border-radius:8px;filter:drop-shadow(0 1px 2px #000)}
+.fav svg{display:block}.fav[aria-pressed=true]{color:var(--sand)}.fav[aria-pressed=true] svg{fill:currentColor}
+.bd{display:inline-block;font-size:13px;line-height:1.35;padding:1px 8px;border-radius:20px;border:1px solid;white-space:nowrap}
+.O{color:var(--tq)}.C{color:var(--cy)}.A{color:var(--rust)}.X{color:var(--sand)}.P{color:var(--gry)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.P .dot,.dot.P{background:none;border:1.5px dashed currentColor}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ln2);border-radius:20px;padding:6px 13px;min-height:36px;color:var(--mut);transition:.15s}
+.chip:hover{color:#fff;border-color:var(--tq)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--tq);border-color:var(--tq);color:#03211f;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;background:rgba(53,220,196,.13);border:1px solid rgba(53,220,196,.5);border-radius:8px;padding:8px 14px;min-height:42px;color:#c9fff5}
+.btn:hover{background:rgba(53,220,196,.26)}.btn.k{background:var(--tq);color:#03211f;font-weight:600}
+.btn.s{min-height:34px;padding:4px 11px;font-size:15px}
+.lk{color:var(--cy);text-decoration:underline;text-decoration-color:rgba(116,210,255,.4);text-underline-offset:3px;display:inline}
+.lk:hover{text-decoration-color:currentColor}
+.fil{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0 18px;align-items:end}
+.fil label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+.sc{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-weight:600;color:var(--mut);white-space:nowrap;background:rgba(4,24,32,.6)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border:0}
+.fact{list-style:none;padding:0;margin:0}
+.fact li{display:grid;grid-template-columns:12px 1fr;gap:10px;margin:8px 0}
+.fact .dot{margin-top:7px}
+.src{font-size:13px;color:var(--mut)}.src a{color:var(--mut)}
+.bar{display:grid;grid-template-columns:minmax(110px,30%) 1fr 82px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar i{display:block;height:11px;border-radius:3px;background:rgba(108,196,204,.13);overflow:hidden}
+.bar i b{display:block;height:100%;background:linear-gradient(90deg,#1b8f8b,var(--tq));border-radius:3px}
+.bar i b.A{background:repeating-linear-gradient(135deg,#a8623f 0 5px,#8a4e31 5px 9px)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--ln2);border-radius:12px}
+.note{border:1px solid rgba(240,153,107,.45);background:rgba(120,58,28,.22);border-radius:12px;padding:12px 16px;margin:14px 0}
+.note p:last-child{margin:0}
+/* inicio */
+#hero{position:relative;border-radius:16px;border:1px solid var(--ln2);padding:clamp(22px,4vw,46px);min-height:400px;display:flex;flex-direction:column;justify-content:center;background:#062a37}
+#hero .mp{position:absolute;inset:0;border-radius:15px;overflow:hidden;background:var(--map) 50.5% 36%/1900px;opacity:.95}
+#hero .mp:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,20,28,.95) 0,rgba(4,20,28,.72) 48%,rgba(4,20,28,.1) 100%)}
+#hero .rose{position:absolute;right:4%;top:50%;width:min(300px,34%);transform:translateY(-50%);color:var(--tq);opacity:.75;pointer-events:none}
+#hero .rose .nd{transform-origin:100px 100px;animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(8deg)}}
+#hero>*:not(.mp):not(.rose){position:relative}
+#hero p{color:#c8dfe0;max-width:52ch}
+#hero .sbox{margin:14px 0 16px;flex:none;width:100%}#hero .sbox input{min-height:54px;font-size:18px}#hero .sbox>svg{top:17px}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:14px}
+.cnt a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pan)}
+.cnt a:hover{border-color:var(--tq)}.cnt b{font:600 26px/1 var(--h);display:block}.cnt svg{color:var(--tq);width:26px;height:26px}.cnt small{color:var(--mut);font-size:14px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--ln);margin:0}.tl time{color:var(--tq);font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
+.tl li:last-child{border:0}
+/* mapa */
+#mapv{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px}
+#mbox{position:relative;height:min(76vh,820px);min-height:430px;border:1px solid var(--ln2);border-radius:12px;overflow:hidden;background:#0a2230;cursor:grab;touch-action:none}
+#mbox.dr{cursor:grabbing}
+#mi{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;background:var(--map) 0 0/100% 100%}
+.mk{position:absolute;width:28px;height:28px;margin:-14px;border-radius:50%;display:grid;place-items:center;transform:scale(var(--k,1));border:2px solid #04161e;background:var(--c);color:#04161e;padding:0}
+.mk svg{width:16px;height:16px;stroke-width:2}
+.mk.v{opacity:.42}.mk.on{outline:3px solid #fff;z-index:5}
+.mk:hover{z-index:4;outline:2px solid #fff}
+#mz{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#mz button{width:44px;height:44px;border-radius:8px;background:rgba(4,24,32,.92);border:1px solid var(--ln2);font-size:22px;display:grid;place-items:center}
+#mco{position:absolute;left:10px;bottom:10px;background:rgba(4,24,32,.92);border:1px solid var(--ln2);border-radius:8px;padding:4px 12px;font:600 19px var(--h);pointer-events:none;min-width:54px;text-align:center}
+#mf{max-height:min(76vh,820px);overflow:auto;padding:14px}
+#mf label.c{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:15px;cursor:pointer}
+#mf .sw{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#04161e;flex:none}#mf .sw svg{width:12px;height:12px;stroke-width:2.2}
+#mf label span:last-child{margin-left:auto;color:var(--mut);font-size:14px}
+/* ficha */
+#dlg{position:fixed;inset:0 0 0 auto;width:min(620px,100vw);height:100%;max-height:none;margin:0;background:#06222d;color:var(--ink);border:0;border-left:1px solid var(--ln2);padding:0;overflow:auto;box-shadow:-24px 0 70px rgba(0,0,0,.6)}
+#dlg[open]{animation:in .22s ease-out;margin-left:auto}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+#dlg::backdrop{background:rgba(1,10,15,.62)}
+#dlg .dh{position:sticky;top:0;background:rgba(6,34,45,.96);z-index:3;display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--ln)}
+#dlg .dh h2{margin:0;flex:1;font-size:25px}
+#dlg .db{padding:18px}#dlg .db>section{margin:0 0 24px}#dlg .db h3{margin-bottom:8px;color:var(--tq)}
+.x{padding:9px;border-radius:8px;border:1px solid var(--ln2)}
+dl.kv{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:7px 16px;margin:0}dl.kv dt{color:var(--mut)}dl.kv dd{margin:0}
+#tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#0b3b48;border:1px solid var(--tq);border-radius:12px;padding:9px 14px;display:flex;gap:12px;align-items:center;z-index:25;box-shadow:0 12px 40px rgba(0,0,0,.5)}#tray[hidden]{display:none}
+.q{width:92px!important}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--tq);color:#03211f;font-weight:600;padding:9px 18px;border-radius:8px;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{display:grid;grid-template-columns:minmax(130px,30%) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--ln);margin:0}.steps b{color:var(--tq);font-weight:600}
+.dif{display:inline-flex;gap:3px;vertical-align:middle}.dif i{width:8px;height:13px;background:rgba(108,196,204,.2);border-radius:2px}.dif i.f{background:var(--rust)}
+#scr{display:none}
+@media(max-width:1000px){#side{transform:translateX(-102%);transition:transform .2s}#side.o{transform:none}#wrap{margin-left:0}#menu{display:block}#scr.o{display:block;position:fixed;inset:0;background:rgba(1,10,15,.6);z-index:28}#mapv{grid-template-columns:1fr}#mf{max-height:none;order:2}#hero .rose{opacity:.25}#hero .mp:after{background:rgba(4,20,28,.74)}}
+@media(max-width:560px){th,td{padding:8px 9px}.steps li{grid-template-columns:1fr;gap:2px}.bar{grid-template-columns:96px 1fr 66px}dl.kv{grid-template-columns:1fr;gap:0}dl.kv dd{margin-bottom:8px}#mbox{height:66vh}#top .st{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="side" aria-label="Secciones"><div id="brand"></div><div id="nav"></div></nav><div id="scr"></div>
+<div id="wrap">
+<header id="top"><button id="menu" aria-label="Abrir menú"></button><div class="sbox" id="gs"></div><button class="btn st" data-go="datos">Mis datos</button></header>
+<main id="main" tabindex="-1"><p>Cargando la carta náutica…</p></main>
+</div>
+<div id="tray" hidden></div><div id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<!-- DATOS: edita aquí para corregir o ampliar la enciclopedia. No contienen lógica. -->
+<script type="application/json" id="data">__DATA__</script>
+<!-- IMÁGENES: barcos, objetos y mapa base (repositorio de FordeD, licencia MIT; arte del juego © Three Whales Studio) -->
+<script type="application/json" id="img">__IMG__</script>
+
+<script>
+{
+'use strict';
+/* ---------- utilidades ---------- */
+const D=JSON.parse(document.getElementById('data').textContent), IM=JSON.parse(document.getElementById('img').textContent);
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>typeof n==='number'?n.toLocaleString('es-ES',{maximumFractionDigits:2,useGrouping:'always'}):n;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'');
+const RN=['','I','II','III','IV','V','VI','VII'];
+const FI={O:'Verificado oficialmente',C:'Confirmado por la comunidad',A:'Información antigua',X:'Aproximado',P:'Pendiente de verificación'};
+const blob=u=>{const [h,b]=u.split(','),s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:h.slice(5,h.indexOf(';'))}))};
+const URLS={};for(const k in IM)URLS[k]=blob(IM[k]);
+document.documentElement.style.setProperty('--map',`url(${URLS.map})`);
+document.documentElement.style.setProperty('--ac',D.atn[0]);
+const I={inicio:'M3 12l9-8 9 8M6 10v10h12V10',caja:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',mano:'M4 8h16l-1.5 12h-13zM8 8a4 4 0 018 0',mapa:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',barco:'M3 14h18l-3 6H6zM6 14V9h8l3 5M9 9V4',arma:'M3 17h7M6.5 17v-4M4 10h9v3H4zM13 11.5h8M8 10V7',escudo:'M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z',rayo:'M13 2L5 13h6l-1 9 8-12h-6z',llave:'M14.500 6a4 4 0 105 5L11 19.500a2.100 2.100 0 01-3-3z',receta:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',ruta:'M5 19a2 2 0 100-4 2 2 0 000 4zM19 9a2 2 0 100-4 2 2 0 000 4zM7 17h7a4 4 0 000-8h-4a3 3 0 010-6h7',gente:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 11a3 3 0 000-6M18 20c0-3-1-4.500-2.500-5.500',bandera:'M5 21V4M5 4h13l-3 4.500L18 13H5',idea:'M9 18h6M10 21h4M12 3a6 6 0 00-3.500 11v1.500h7V14A6 6 0 0012 3z',libro:'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 21V5M8 8h7M8 12h5',lupa:'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5',estrella:'M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z',menu:'M4 6h16M4 12h16M4 18h16',x:'M5 5l14 14M19 5L5 19',ancla:'M12 21V8M12 8a2.500 2.500 0 100-5 2.500 2.500 0 000 5zM5 13c0 5 3 8 7 8s7-3 7-8M8 11h8',carta:'M3 6h18v12H3zM3 7l9 7 9-7',mina:'M12 17a5 5 0 100-10 5 5 0 000 10zM12 7V3M12 21v-4M7 12H3M21 12h-4',calavera:'M5 11a7 7 0 1114 0c0 3-1 4-3 5v4H8v-4c-2-1-3-2-3-5zM9 12h.010M15 12h.010',gota:'M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z',roca:'M3 19l5-9 4 4 3-7 6 12z',onda:'M3 12a9 9 0 1115 6.700M7 12a5 5 0 109 3M12 12h.010',tuerca:'M8 4h8l4 8-4 8H8l-4-8zM12 15a3 3 0 100-6 3 3 0 000 6z',bala:'M9 21h6V10c0-3-1.500-5-3-7-1.500 2-3 4-3 7zM9 17h6',quimico:'M10 3v6L4.500 19a1.500 1.500 0 001.500 2h12a1.500 1.500 0 001.500-2L14 9V3M8.500 3h7M7 15h10',tabla:'M4 7h16M4 12h16M4 17h16M8 7v10M15 7v10'};
+const ic=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const at=(f,s=56,t='')=>f&&D.atl[f]?`<span class="at" style="--s:${s}px;background-image:url(${URLS.atlas});background-position:-${D.atl[f][0]*s}px -${D.atl[f][1]*s}px"></span>`:`<span class="at" style="--s:${s}px">${esc(t)}</span>`;
+const ini=s=>s.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const recIc=(id,s)=>{const r=D.res[id];return at(r.ic&&['r/'+r.ic+'.jpg'].find(x=>D.atl[x]),s,ini(r.es))};
+const bd=f=>`<span class="bd ${f}">${FI[f]}</span>`;
+const dot=f=>`<span class="dot ${f}" title="${FI[f]}"></span>`;
+const src=k=>{const s=D.src[k];return s?`<a href="${esc(s[3])}" target="_blank" rel="noopener">${esc(s[0].replace(/^Nota oficial: |^Wiki Fandom: |^Hilo Steam: |^Guía Steam: /,''))}</a>, ${esc(s[1])}`:''};
+const fact=a=>a.length?`<ul class="fact">${a.map(x=>`<li>${dot(x[1])}<div>${esc(x[0])} <span class="src">(${src(x[2])})</span></div></li>`).join('')}</ul>`:'';
+const lk=(ref,t)=>`<button class="lk" data-open="${ref}">${esc(t)}</button>`;
+const by=(a,id)=>a.find(x=>x.id===id);
+const recL=id=>id[0]==='@'?lk('rcp:'+id.slice(1),by(D.rec,id.slice(1)).n):lk('rec:'+id,D.res[id].es);
+const dif=n=>`<span class="dif" title="Dificultad ${n} de 5" role="img" aria-label="Dificultad ${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* ---------- estado persistente ---------- */
+const KEY='aow-enciclopedia-v1', DEF={fav:[],vis:[],chk:[],notes:{},own:{},need:{},rcp:[],calc:[],cs:[],cw:[],views:{},off:[],mf:null,en:{}};
+let ST={...DEF};try{ST={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let okSave=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){if(okSave){okSave=false;toast('El navegador no permite guardar datos')}}};
+const tog=(k,v)=>{const a=ST[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);save();return i<0};
+const favB=r=>`<button class="fav" data-fav="${r}" aria-pressed="${ST.fav.includes(r)}" aria-label="Favorito">${ic('estrella')}</button>`;
+
+/* ---------- referencias comunes ---------- */
+const CAT={com:['Comerciantes','#35dcc4','mano'],tal:['Talleres','#74d2ff','ancla'],ase:['Otros asentamientos','#e3f2f1','inicio'],cor:['Correo','#c9b8ff','carta'],met:['Metal (hierro y cobre)','#d6a27c','tuerca'],mun:['Fragmentos de munición','#ffb454','bala'],qui:['Residuos químicos','#b5e853','quimico'],exp:['Explosivos','#ff7d6b','mina'],pon:['Pontones','#c8a06a','tabla'],roc:['Rocas y lastre','#aebfc4','roca'],fpi:['Piratas','#ff5d5d','calavera'],fra:['Cazarrecompensas','#5aa9ff','barco'],fme:['Chatarreros','#d9c27a','barco'],fcu:['Mensajeros','#d69cff','barco'],arm:['Armadas Atman','#ff3d9a','calavera'],uni:['Jefe mundial y barcos únicos','#ffe15a','estrella'],pie:['Combate a pie','#ffd0a8','gente'],jef:['Jefes y misiones repetibles','#ffe15a','bandera'],min:['Campos de minas','#ff2e2e','mina'],tel:['Remolinos de viaje','#ffffff','onda']};
+const PRE={'Comercio':['com','tal'],'Dragado':['met','mun','qui','exp'],'Barcos capturables':['fpi','fra','fme','arm','uni'],'Misiones':['jef','pie','cor','uni'],'Zonas peligrosas':['fpi','arm','min','pie','uni','jef']};
+const mkL=id=>{const m=by(D.mk,id);return m?`<button class="lk" data-map="${id}">${esc(m.q)}</button>`:''};
+const trPr=id=>D.tra.filter(t=>t.pr.some(p=>p[0]===id)||t.ofi.includes(id)).map(t=>{const p=t.pr.find(p=>p[0]===id);return{t,p:p?p[1]:null,s:p?p[2]:0,o:t.ofi.includes(id),v:p?parseFloat(p[1].split('-').pop()):0}});
+const dropI={};[...D.arm,...D.comp,...D.eq,...D.wep].forEach(x=>{if(x.img)dropI[x.img]=x});
+const REFT={'rec':'Material','tra':'Comerciante','map':'Ubicación','shp':'Barco','wep':'Arma','arm':'Protección','cmp':'Componente','eq':'Equipamiento','rcp':'Receta','gui':'Guía','crw':'Tripulación','mis':'Misión'};
+const refObj=r=>{const [t,i]=r.split(/:(.*)/);return{rec:()=>D.res[i]&&{n:D.res[i].es},tra:()=>by(D.tra,i)&&{n:by(D.tra,i).es},map:()=>by(D.mk,i)&&{n:by(D.mk,i).t},shp:()=>by(D.ships,i)&&{n:by(D.ships,i).en},wep:()=>by(D.wep,i)&&{n:by(D.wep,i).n},arm:()=>by(D.arm,i)&&{n:by(D.arm,i).es},cmp:()=>by(D.comp,i)&&{n:by(D.comp,i).es},eq:()=>by(D.eq,i)&&{n:by(D.eq,i).es},rcp:()=>recipe(i)&&{n:recipe(i).n},gui:()=>by(D.gui,i)&&{n:by(D.gui,i).t}}[t]?.()};
+const recipe=i=>by(D.rec,i)||by(ST.rcp,i);
+
+/* ---------- índice de búsqueda ---------- */
+const IDX=[];const ix=(ref,n,sub,kw,im)=>IDX.push({ref,n,sub,im,a:norm(n),k:norm(n+' '+kw)});
+for(const [i,r] of Object.entries(D.res)){const s=trPr(i).filter(x=>x.s||x.o);ix('rec:'+i,r.es,`${r.en} · ${s.length?'a la venta en '+s.length+' comerciantes':'sin venta documentada'}`,r.en+' '+r.tipo+' '+r.use,()=>recIc(i,40))}
+D.ships.forEach(s=>ix('shp:'+s.id,s.en,`${s.es} · Barco de rango ${RN[s.rk]}`,s.es+' '+s.tp+' barco rango '+RN[s.rk],()=>s.img?`<span class="at" style="--s:40px;background:url(${URLS['s_'+s.id]}) center/cover"></span>`:at(null,40,RN[s.rk])));
+D.old.forEach(o=>ix('go:barcos',o[0],'Nombre de 2024 sin equivalencia confirmada','barco antiguo',()=>at(null,40,'?')));
+D.wep.forEach(w=>ix('wep:'+w.id,w.n,`${w.en} · Arma de nivel ${RN[w.rk]}`,w.en+' arma',()=>at(w.img,40,RN[w.rk])));
+D.tra.forEach(t=>{const m=by(D.mk,t.mk);ix('tra:'+t.id,t.es,`${t.en} · Comerciante${m?' en '+m.q:''}`,t.en+' comerciante '+t.cl,()=>at(null,40,ini(t.en)))});
+D.arm.forEach(a=>ix('arm:'+a.id,a.es,`${a.en} · Protección`,a.en+' escudo blindaje '+a.fam,()=>at(a.img,40,ini(a.fam))));
+D.comp.forEach(c=>ix('cmp:'+c.id,c.es,`${c.en} · ${c.cat}`,c.en+' '+c.cat,()=>at(c.img,40,ini(c.cat))));
+D.eq.forEach(c=>ix('eq:'+c.id,c.es,`${c.en} · ${c.cat}`,c.en+' '+c.cat,()=>at(c.img,40,ini(c.cat))));
+D.mk.filter(m=>!['met','mun','qui','exp','pon','roc'].includes(m.c)&&!m.tr).forEach(m=>ix('map:'+m.id,m.t,`${CAT[m.c][0]} en ${m.q}`,m.q+' ubicacion '+m.d,()=>`<span class="at" style="--s:40px;color:${CAT[m.c][1]}">${ic(CAT[m.c][2])}</span>`));
+D.rec.forEach(r=>ix('rcp:'+r.id,'Receta: '+r.n,r.cat,'fabricar',()=>at(null,40,'Rx')));
+D.gui.forEach(g=>ix('gui:'+g.id,'Guía: '+g.t,'Farmeo y progresión','farmear guia',()=>recIc(g.rec,40)));
+D.crew.forEach(c=>ix('go:tripulacion',c[0],'Tripulante · '+c[2],c[1],()=>at(null,40,ini(c[0]+' xx')||c[0][0])));
+D.mis.forEach(m=>ix('go:misiones',m[2],m[0]+' · '+m[3],m[4],()=>at(null,40,m[0][0])));
+const find=q=>{q=norm(q.trim());if(!q)return[];const w=q.split(/\s+/);return IDX.map(x=>({x,s:x.a.startsWith(q)?0:x.a.includes(q)?1:w.every(p=>x.k.includes(p))?2:9})).filter(r=>r.s<9).sort((a,b)=>a.s-b.s||a.x.a.length-b.x.a.length).slice(0,14).map(r=>r.x)};
+function searchBox(el,ph,id){
+ el.innerHTML=`${ic('lupa')}<label class="sr" for="${id}">Buscar</label><input id="${id}" type="search" autocomplete="off" placeholder="${ph}"><div class="sug"></div>`;
+ const n=$('input',el),b=$('.sug',el);let L=[],p=-1;
+ const draw=()=>{b.innerHTML=L.map((x,i)=>`<button type="button" data-i="${i}" class="${i===p?'on':''}">${x.im()}<span>${esc(x.n)}<small>${esc(x.sub)}</small></span></button>`).join('')||(n.value.trim()?'<p class="empty" style="border:0">Sin resultados. Prueba con el nombre en inglés o la casilla.</p>':'')};
+ const pick=x=>{b.innerHTML='';n.value='';L=[];n.blur();go(x.ref)};
+ n.oninput=()=>{L=find(n.value);p=L.length?0:-1;draw()};n.onfocus=()=>n.value&&draw();
+ n.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(L.length){p=(p+(e.key==='ArrowDown'?1:L.length-1))%L.length;draw();$('.on',b)?.scrollIntoView({block:'nearest'})}}else if(e.key==='Enter'&&L[p])pick(L[p]);else if(e.key==='Escape'){b.innerHTML=''}};
+ b.onmousedown=e=>e.preventDefault();b.onclick=e=>{const t=e.target.closest('[data-i]');if(t)pick(L[t.dataset.i])};n.onblur=()=>setTimeout(()=>b.innerHTML='',150);
+}
+const go=r=>r.startsWith('go:')?nav(r.slice(3)):open_(r);
+
+/* ---------- fichas ---------- */
+const hist=[];
+const block=(t,h)=>h?`<section><h3>${t}</h3>${h}</section>`:'';
+const noteB=r=>block('Notas personales',`<label class="sr" for="nt">Nota</label><textarea id="nt" rows="3" data-note="${r}" placeholder="Precio visto, existencias, truco…">${esc(ST.notes[r]||'')}</textarea>`);
+const dropL=img=>{const d=(D.drops[img]||[]);if(!d.length)return'';const s=new Map();d.forEach(([m,sh])=>{const k=m;s.set(k,[...(s.get(k)||[]),sh])});return`<p class="sm">Según los datos del mapa interactivo (agosto de 2025), puede salir en:</p><div class="chips">${[...s].map(([m,sh])=>{const n=[...new Set(sh.filter(x=>x&&by(D.ships,x)).map(x=>by(D.ships,x).en))].join(', ');const k=by(D.mk,m);return`<button class="chip" data-map="${m}">${esc(k.q)} · ${esc(CAT[k.c][0])}${n?' ('+esc(n)+')':''}</button>`}).join('')}</div>`};
+const STF=[['vel','Velocidad','nudos'],['hp','Resistencia por segmento',''],['desp','Desplazamiento',''],['masa','Masa',''],['pot','Potencia del motor',''],['ene','Energía propia',''],['res','Reserva de energía','']];
+const stv=v=>v[0]==null?'Pendiente':nf(v[0]);
+const ABT={O:'Abordable (nota oficial de junio de 2025)',C:'Abordable según wiki o mapa',P:'Sin confirmar',N:'No se puede abordar',M:'No se aborda: encargo de Laoshai'};
+const WF=[['dmg','Daño por impacto'],['spl','Daño de explosión'],['rad','Radio de explosión (m)'],['rate','Cadencia (disparos/s)'],['rel','Recarga (s)'],['amo','Cargador'],['rng','Alcance (m)'],['eps','Energía por disparo'],['con','Consumo de energía'],['dur','Durabilidad'],['mass','Masa'],['rot','Velocidad de giro'],['disp','Dispersión (°)']];
+const V={
+rec(i){const r=D.res[i],P=trPr(i),sell=P.filter(x=>x.s||x.o),buy=P.filter(x=>x.p).sort((a,b)=>b.v-a.v);
+ const rec=[...D.rec,...ST.rcp].filter(x=>x.m.some(m=>m[0]===i)),mk=r.mk?D.mk.filter(m=>m.c===r.mk):[],mine=by(D.rec,i),gu=D.gui.filter(g=>g.rec===i),ne=ST.need[i]||'';
+ return[r.es,`<div class="row" style="padding:0 0 16px">${recIc(i,84)}<div><b>${esc(r.en)}</b><br><span class="sm">${esc(r.tipo)}. ${esc(r.desc)}</span></div></div>`+
+ block('Para qué sirve',`<p>${esc(r.use)}</p>`)+block('Cómo conseguirlo',fact(r.how))+
+ block('Dónde comprarlo',sell.length?`<div class="sc"><table><tr><th>Comerciante</th><th>Casilla</th><th class="n">Corchos</th><th>Fuente</th></tr>${sell.map(x=>`<tr><td>${lk('tra:'+x.t.id,x.t.es)}</td><td>${mkL(x.t.mk)}</td><td class="n">${esc(x.p||'?')}</td><td>${dot(x.o?'O':'C')} ${x.o?'Nota dic. 2026':'Wiki ago. 2026'}</td></tr>`).join('')}</table></div><p class="sm" style="margin-top:8px">Las existencias son comunes a todos los jugadores en línea: pueden estar agotadas.</p>`:'<p class="sm">Ningún comerciante lo tiene documentado a la venta.</p>')+
+ block('Dónde venderlo mejor',buy.length?`<div class="chips">${buy.slice(0,8).map(x=>`<button class="chip" data-open="tra:${x.t.id}">${esc(x.t.es)} · ${esc(x.p)}</button>`).join('')}</div>`:'')+
+ block('Mapa',mk.length?`<p>${mk.length} puntos marcados. Casillas: ${[...new Set(mk.map(m=>m.q))].slice(0,14).join(', ')}${mk.length>14?'…':''}.</p><button class="btn" data-mcat="${r.mk}">${ic('mapa')} Ver en el mapa</button>`:'')+
+ block('Desmontaje',r.desm.length?fact(r.desm.map(d=>[d[0]+': '+d[1]+'.',d[2],d[3]])):'')+
+ block('Recetas y edificios que lo piden',rec.length?`<ul>${rec.map(x=>`<li>${lk('rcp:'+x.id,x.n)}: ${nf(x.m.find(m=>m[0]===i)[1])}</li>`).join('')}</ul>`:'<p class="sm">Ninguna receta publicada lo cita. Puedes añadir las tuyas en Fabricación.</p>')+
+ (mine?block('Cómo se fabrica',`<button class="btn" data-open="rcp:${i}">Abrir receta</button>`):'')+
+ block('Observaciones',fact(r.notes))+(gu.length?block('Guía',gu.map(g=>`<button class="btn" data-open="gui:${g.id}">${esc(g.t)}</button>`).join(' ')):'')+
+ block('Seguimiento',`<div class="fil" style="margin:0"><label>Necesito<input type="number" min="0" id="nd" data-need="${i}" value="${ne}"></label><label>Tengo<input type="number" min="0" id="ow" data-own="${i}" value="${ST.own[i]||''}"></label></div>`)]},
+tra(i){const t=by(D.tra,i),m=by(D.mk,t.mk),s=t.pr.filter(p=>p[2]),b=t.pr.filter(p=>!p[2]).sort((a,c)=>parseFloat(c[1].split('-').pop())-parseFloat(a[1].split('-').pop()));
+ const tb=a=>`<div class="sc"><table><tr><th>Material</th><th class="n">Corchos</th></tr>${a.map(p=>`<tr><td>${recL(p[0])}</td><td class="n">${esc(p[1])}</td></tr>`).join('')}</table></div>`;
+ return[t.es,`<p class="sm">${esc(t.en)} · ${esc(t.cl)}</p>`+(m?`<div class="p" style="display:flex;gap:14px;align-items:center;margin-bottom:22px"><b style="font:600 38px/1 var(--h);color:var(--tq)">${esc(m.q)}</b><div>${m.near?esc(m.near)+'.<br>':''}<button class="btn s" data-map="${m.id}">${ic('mapa')} Ver en el mapa</button></div></div>`:'')+
+ `<p><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-chk="${i}" ${ST.chk.includes(i)?'checked':''}> Comerciante comprobado</label></p>`+
+ block('Lo que se sabe',fact(t.n))+
+ (i==='ama'?block('Cómo llegar',`<p>Está en la zona «Diver’s protectorate». Desde Motel (G7), navega dos casillas al este por la línea 6/7. Desde Tres Ballenas (K10), dos casillas al oeste y algo más de tres al norte. El Taller de Jimmy queda una casilla al noreste.</p>`):'')+
+ (t.ofi.length?block('A la venta desde diciembre de 2026',`<div class="chips">${t.ofi.map(r=>`<button class="chip" data-open="rec:${r}">${esc(D.res[r].es)}</button>`).join('')}</div><p class="sm" style="margin-top:8px">${bd('O')} Precio de venta sin publicar.</p>`):'')+
+ (s.length?block('Marcado a la venta en la wiki',tb(s)):'')+(b.length?block('Precios sin marca de venta',`<p class="sm">La wiki solo dice que se puede comprar lo que lleva asterisco. Interpreto el resto como lo que te paga el comerciante.</p>`+tb(b)):'')+
+ (!t.pr.length&&!t.ofi.length?'<p class="empty">Sin precios documentados. Apunta los que veas en tus notas.</p>':'')+
+ block('Moneda y existencias','<p>Se paga en corchos (los trofeos Atman, en medallones). El inventario es compartido en línea y se repone solo; el intervalo no está publicado.</p>')]},
+map(i){const m=by(D.mk,i);return[m.t,mkBody(m)]},
+shp(i){const s=by(D.ships,i),h=s.st.hp[0],P=D.ships.filter(x=>x.rk===s.rk),rk=(k,d=1)=>P.filter(x=>x.st[k][0]*d>s.st[k][0]*d).length+1;
+ const adv=[],dis=[];[['vel','velocidad'],['hp','resistencia'],['desp','desplazamiento']].forEach(([k,n])=>{const r=rk(k),q=P.length;if(r<=Math.ceil(q/4))adv.push(`${r}.º de ${q} en ${n} dentro de su rango.`);else if(r>q-Math.ceil(q/4))dis.push(`${r}.º de ${q} en ${n} dentro de su rango.`)});
+ const F=t=>s.n.filter(n=>n[0]===t).map(n=>n.slice(1));
+ return[s.en,(s.img?`<img src="${URLS['s_'+i]}" alt="${esc(s.en)} visto desde arriba en el juego" style="width:100%;border-radius:10px;display:block">`:`<div class="ph">${ic('barco')}</div><p class="sm" style="margin-top:6px">Sin imagen local. <a href="${s.url}" target="_blank" rel="noopener">Verla en la wiki</a>.</p>`)+
+ `<p style="margin-top:12px">${esc(s.es)}. ${esc(s.tp)} de rango ${RN[s.rk]}.</p>`+
+ block('Estadísticas',`<div class="sc"><table><tr><th>Dato</th><th class="n">Valor</th><th>Fiabilidad</th></tr>${STF.map(([k,n,u])=>{const v=s.st[k];return`<tr><td>${n}</td><td class="n">${stv(v)}${v[0]!=null&&u?' '+u:''}</td><td>${dot(v[1])} <span class="src">${v[1]==='P'?`la wiki daba ${nf(v[3])} antes de las subidas de 2025 y 2026`:src(v[2])+(v[3]!=null&&v[3]!==v[0]?`; antes ${nf(v[3])}`:'')}</span></td></tr>`}).join('')}</table></div>${s.st.ene[1]==='P'&&s.rk>2&&i!=='gardarikimonitor'?`<p class="sm" style="margin-top:8px">Desde diciembre de 2026 suma +${{3:15,4:30,5:75}[s.rk]} de energía sobre su valor anterior.</p>`:''}<p class="sm">Cubierta y número de espacios: pendientes, nadie los ha publicado.</p>`)+
+ block('Resistencia según el material',[['Plástico',1,'+25 % velocidad, −40 % masa'],['Madera',1.6,'sin penalización'],['Metal',2.8,'−25 % velocidad, +10 % masa']].map(([n,f,t])=>`<div class="bar"><span>${n}</span><i><b style="width:${f/2.8*100}%"></b></i><span>${nf(Math.round(h*f))}</span></div><p class="sm" style="margin:-3px 0 6px">${t}</p>`).join('')+`<p class="sm">Cálculo: base × 1 / 1,6 / 2,8, según las notas y la wiki.</p>`)+
+ block('Ventajas',fact(F('+'))+(adv.length?`<ul>${adv.map(x=>`<li>${x}</li>`).join('')}</ul>`:''))+block('Desventajas',fact(F('-'))+(dis.length?`<ul>${dis.map(x=>`<li>${x}</li>`).join('')}</ul>`:''))+
+ block('Cómo conseguirlo',`<p>${dot(s.ab==='N'?'C':s.ab==='M'?'C':s.ab)} ${ABT[s.ab]}.</p>`+fact(F('@'))+
+ (s.mk.length?`<p style="margin-top:12px"><b>Puntos en el mapa</b></p><div class="chips">${s.mk.map(m=>{const k=by(D.mk,m);return`<button class="chip" data-map="${m}">${esc(k.q)} · ${esc(k.t.split(':')[0])}</button>`}).join('')}</div>`:'')+
+ (s.loc.length?`<p style="margin-top:12px"><b>Casillas según la wiki</b> <span class="src">(ficha de ${esc(s.t)})</span></p><p>${s.loc.map(l=>`<b>${esc(l[0])}</b>${l[1]?' ('+esc(l[1])+')':''}`).join(', ')}.</p>`:'')+
+ (!s.mk.length&&!s.loc.length&&!F('@').length?'<p class="sm">Casilla sin documentar.</p>':'')+
+ (s.ab==='O'||s.ab==='C'?`<p class="sm">Requisitos: «Capitán de barco» de rango ${RN[s.rk]}${{2:' (nivel 7)',3:' (nivel 15)',4:' (nivel 20)',5:' (nivel 27)'}[s.rk]||''}, habilidad «Abordaje» y un kit de abordaje.</p>`:''))+
+ block('Observaciones',fact(F('.')))+`<p><button class="btn" data-cmp="cs:${i}">Añadir al comparador</button> <a class="btn" href="${s.url}" target="_blank" rel="noopener">Ficha en la wiki</a></p>`]},
+wep(i){const w=by(D.wep,i),f=D.fam.find(f=>f[0]===w.fam);return[w.n,`<div class="row" style="padding:0 0 16px">${at(w.img,96,RN[w.rk])}<div><b>${esc(w.en)}</b><br><span class="sm">${esc(f[1])}, nivel ${RN[w.rk]}. ${esc(f[2])}</span></div></div>`+
+ block('Estadísticas',Object.keys(w.st).length?`<div class="sc"><table><tr><th>Dato</th><th class="n">Valor</th><th>Fiabilidad</th></tr>${WF.filter(([k])=>w.st[k]).map(([k,n])=>{const v=w.st[k];return`<tr><td>${n}</td><td class="n">${nf(v[0])}</td><td>${dot(v[1])} <span class="src">${src(v[2])}${v[3]!=null?`; antes ${nf(v[3])}`:''}${v[4]?'. '+esc(v[4]):''}</span></td></tr>`}).join('')}</table></div>${w.rk<6&&['mg','fl','gl','ca'].includes(w.fam)?'<p class="sm" style="margin-top:8px">Las cifras naranjas son de 2024. Después hubo dos rebalanceos que solo detallaron el nivel VI, así que las reales son distintas.</p>':''}`:'<p class="empty">Estadísticas sin publicar.</p>')+
+ block('Cómo conseguirla',fact(w.how))+block('Tripulación y espacio',w.fam==='to'?'<p>1 artillero y 1 espacio lateral.</p>':['ra','sa'].includes(w.fam)?'<p>Espacio especial de proa. No usa artillero.</p>':'<p>1 artillero por arma, según las guías. Espacio en cubierta: pendiente.</p>')+block('Observaciones',fact(w.note))+
+ block('Dónde sale en abordajes o botín',dropL(w.img))+`<p><button class="btn" data-cmp="cw:${i}">Añadir al comparador</button></p>`]},
+arm(i){const a=by(D.arm,i);return[a.es,`<div class="row" style="padding:0 0 16px">${at(a.img,96,ini(a.fam))}<div><b>${esc(a.en)}</b><br><span class="sm">${esc(a.fam)}${a.lv?', nivel '+RN[a.lv]:''}</span></div></div>`+
+ block('Datos',`<dl class="kv"><dt>Masa</dt><dd>${a.m?`${nf(a.m)} ${dot('O')} <span class="src">antes ${nf(a.mb)}</span>`:'Pendiente'}</dd><dt>Resistencia</dt><dd>Pendiente</dd><dt>Cobertura</dt><dd>Pendiente</dd><dt>Materiales</dt><dd>${a.fam==='Trofeo'?'Se obtiene abordando':'Cantidades pendientes'}</dd></dl>`)+block('Observaciones',fact(a.notes))+block('Dónde sale al abordar',dropL(a.img))]},
+cmp(i){const c=by(D.comp,i);return[c.es,`<div class="row" style="padding:0 0 16px">${at(c.img,96,ini(c.cat))}<div><b>${esc(c.en)}</b><br><span class="sm">${esc(c.cat)}${c.rk?', rango '+RN[c.rk]:''}</span></div></div>`+
+ block('Datos',`<dl class="kv"><dt>Energía</dt><dd>${c.e==null?'Pendiente':`${c.e>0?'+':''}${nf(c.e)} ${dot('O')} <span class="src">${c.eb!=null?'antes '+(c.eb>0?'+':'')+nf(c.eb)+'; ':''}${src(c.src)}</span>`}</dd>${c.x.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])} <span class="src">(${src(x[2])})</span></dd>`).join('')}<dt>Peso</dt><dd>Pendiente</dd></dl>`)+block('Observaciones',fact(c.notes))+block('Dónde sale al abordar',dropL(c.img))]},
+eq(i){const c=by(D.eq,i);return[c.es,`<div class="row" style="padding:0 0 16px">${at(c.img,96,ini(c.cat))}<div><b>${esc(c.en)}</b><br><span class="sm">${esc(c.cat)}${c.lv?', nivel '+RN[c.lv]:''}</span></div></div>${c.tr?'<p class="sm">Nombre traducido del mapa ruso; en tu juego puede variar.</p>':''}`+
+ (c.x.length?block('Datos',`<dl class="kv">${c.x.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])} <span class="src">(${src(x[2])})</span></dd>`).join('')}</dl>`):'')+block('Observaciones',fact(c.notes))+block('Dónde sale al abordar',dropL(c.img))+(!c.x.length&&!c.notes.length&&!D.drops[c.img]?'<p class="empty">Sin estadísticas publicadas.</p>':'')]},
+rcp(i){const r=recipe(i);return[r.n,`<p>${r.f?bd(r.f):'<span class="bd X">Receta tuya</span>'} ${r.part?'<span class="bd P">Incompleta</span>':''}</p>`+
+ block('Materiales',r.m.length?`<div class="sc"><table>${r.m.map(m=>`<tr><td>${recL(m[0])}</td><td class="n">${nf(m[1])}</td></tr>`).join('')}</table></div>`:'<p class="empty">Materiales sin publicar.</p>')+
+ (r.note?`<p>${esc(r.note)} ${r.s?`<span class="src">(${src(r.s)})</span>`:''}</p>`:'')+
+ block('Requisitos',`<dl class="kv"><dt>Edificio</dt><dd>${esc(r.ed||'Pendiente')}</dd><dt>Investigación</dt><dd>${esc(r.inv||'Pendiente')}</dd><dt>Nivel de base</dt><dd>${r.base||'Pendiente'}</dd></dl>`)+
+ block('Cómo conseguir cada material',r.m.filter(m=>m[0][0]!=='@').map(m=>`<p><b>${esc(D.res[m[0]].es)}.</b> ${esc(D.res[m[0]].how[0]?.[0]||'Sin documentar.')}</p>`).join(''))+
+ `<p><button class="btn k" data-calc="${i}">Calcular cantidades</button></p>`]},
+gui(i){const g=by(D.gui,i);return[g.t,guiB(g)]}
+};
+const GL=['Dónde ir','Barco o equipamiento','Herramientas','Enemigos','Qué se consigue','Riesgos','Método más eficiente'];
+const guiB=g=>`<ol class="steps">${g.p.map((t,i)=>`<li><b>${GL[i]}</b><span>${esc(t)}</span></li>`).join('')}</ol><div class="two" style="margin-top:14px"><div class="p"><h3>Si empiezas</h3><p style="margin:6px 0 0">${esc(g.pr)}</p></div><div class="p"><h3>Si vas avanzado</h3><p style="margin:6px 0 0">${esc(g.av)}</p></div></div><p style="margin-top:14px">${g.cat?`<button class="btn" data-mcat="${g.cat}">${ic('mapa')} Ver puntos</button> `:''}<button class="btn" data-open="rec:${g.rec}">Ficha: ${esc(D.res[g.rec].es)}</button></p><p class="src">Fuentes: ${g.f.map(src).join('; ')}.</p>`;
+const mkBody=m=>`<div class="p" style="display:flex;gap:14px;align-items:center;margin-bottom:18px"><b style="font:600 34px/1 var(--h);color:${CAT[m.c][1]}">${esc(m.q)}</b><div class="sm">${esc(CAT[m.c][0])}${m.near?'<br>'+esc(m.near):''}</div></div>${m.d?`<p>${esc(m.d)}</p>`:''}
+ <p><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-vis="${m.id}" ${ST.vis.includes(m.id)?'checked':''}> Ubicación visitada</label></p>
+ ${m.tr?`<p><button class="btn" data-open="tra:${m.tr}">Precios y productos</button></p>`:''}
+ ${m.ships.length?block('Barcos',`<div class="chips">${m.ships.map(s=>{const x=by(D.ships,s);return`<button class="chip" data-open="shp:${s}">${esc(x.en)} · ${RN[x.rk]}</button>`}).join('')}</div><p class="sm" style="margin-top:8px">Rango de los enemigos: ${RN[Math.min(...m.ships.map(s=>by(D.ships,s).rk))]}–${RN[Math.max(...m.ships.map(s=>by(D.ships,s).rk))]}.</p>`):''}
+ ${m.res.length?block('Materiales',`<div class="chips">${m.res.map(r=>`<button class="chip" data-open="rec:${r}">${esc(D.res[r].es)}</button>`).join('')}</div>`):''}
+ ${m.loot.length?block('Botín de abordaje o hundimiento',m.loot.map(([s,a,b])=>`${s&&by(D.ships,s)?`<p style="margin:8px 0 4px"><b>${esc(by(D.ships,s).en)}</b></p>`:''}<div style="display:flex;flex-wrap:wrap;gap:6px">${a.map(x=>dropI[x]?`<button data-open="${D.arm.includes(dropI[x])?'arm':D.comp.includes(dropI[x])?'cmp':D.wep.includes(dropI[x])?'wep':'eq'}:${dropI[x].id}" title="${esc(dropI[x].es||dropI[x].n)}">${at(x,48)}</button>`:at(x,48)).join('')}</div>`).join('')):''}
+ <p class="src">${dot(m.f)} Fuente: ${src(m.src)}.</p>`;
+function open_(ref,push=true){const [t,i]=ref.split(/:(.*)/);if(!V[t])return;const o=V[t](i),d=$('#dlg');if(push&&d.open&&d.dataset.r!==ref)hist.push(d.dataset.r);if(!d.open)hist.length=0;
+ d.dataset.r=ref;ST.views[ref]=(ST.views[ref]||0)+1;save();
+ d.innerHTML=`<div class="dh">${hist.length?`<button class="x" data-back aria-label="Volver">${ic('inicio').replace(I.inicio,'M15 5l-7 7 7 7')}</button>`:''}<h2 id="dt">${esc(o[0])}</h2><button class="x" data-fav="${ref}" aria-pressed="${ST.fav.includes(ref)}" aria-label="Favorito" style="${ST.fav.includes(ref)?'color:var(--sand)':''}">${ic('estrella')}</button><button class="x" data-close aria-label="Cerrar">${ic('x')}</button></div><div class="db">${o[1]}${noteB(ref)}</div>`;
+ if(!d.open)d.showModal();d.scrollTop=0}
+
+/* ---------- vistas ---------- */
+const head=(t,p,f)=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div><span class="chk">${f} Comprobado el 24/12/2026.</span></div>`;
+const legend=()=>`<div class="chips" style="gap:6px 14px">${Object.entries(FI).map(([k,v])=>`<span class="${k}" style="display:inline-flex;gap:7px;align-items:center;font-size:14px">${dot(k)} ${v}</span>`).join('')}</div>`;
+const recCard=i=>{const r=D.res[i],s=trPr(i).filter(x=>x.s||x.o);return`<article class="card">${favB('rec:'+i)}<button class="op" data-open="rec:${i}"><span class="row">${recIc(i,60)}<span><h3>${esc(r.es)}</h3><small>${esc(r.en)}</small></span></span><span class="in" style="padding-top:0"><small>${esc(r.how[0]?.[0]||r.desc)}</small><br><small style="color:${s.length?'var(--tq)':'var(--mut)'}">${s.length?`A la venta en ${s.length} comerciantes`:r.tipo}</small></span></button></article>`};
+const shipCard=s=>`<article class="card">${favB('shp:'+s.id)}<button class="op" data-open="shp:${s.id}"><span class="ph" ${s.img?`style="background-image:url(${URLS['s_'+s.id]})"`:''}>${s.img?'':ic('barco')}</span><span class="in"><h3>${esc(s.en)}</h3><small>Rango ${RN[s.rk]} · ${esc(s.tp)}</small><span style="display:flex;gap:14px;margin-top:7px;font-size:15px"><span>${dot(s.st.vel[1])} ${nf(s.st.vel[0])} nudos</span><span>${dot(s.st.hp[1])} ${nf(s.st.hp[0])} res.</span></span></span></button></article>`;
+let F={};const flt=(k,d)=>F[k]??(F[k]={...d});
+const opt=(a,v)=>a.map(x=>`<option value="${esc(x[0])}" ${String(x[0])===String(v)?'selected':''}>${esc(x[1])}</option>`).join('');
+const rankTabs=(k,v,a)=>`<div class="chips" role="tablist">${a.map(r=>`<button class="chip" role="tab" aria-selected="${String(v)===String(r[0])}" data-set="${k}:${r[0]}">${r[1]}</button>`).join('')}</div>`;
+const SEC=[['inicio','Puente de mando','inicio'],['recursos','Materiales y recursos','caja'],['comerciantes','Comerciantes','mano'],['mapa','Mapa y localizaciones','mapa'],['barcos','Barcos y cascos','barco'],['armas','Armas','arma'],['blindajes','Blindajes y escudos','escudo'],['energia','Motores y energía','rayo'],['equipo','Equipamiento y módulos','llave'],['fabricacion','Fabricación y recetas','receta'],['farmeo','Farmeo y progresión','ruta'],['tripulacion','Tripulación','gente'],['misiones','Misiones y actividades','bandera'],['consejos','Consejos y estrategias','idea'],['fuentes','Fuentes y actualizaciones','libro']];
+const W={
+inicio(m){
+ const hot=Object.entries(ST.views).filter(([r])=>r.startsWith('rec:')&&refObj(r)).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0].slice(4)),pop=['quimicos','fibra','explosivos','municion','lastre','tela'];
+ const cn=[['recursos',Object.keys(D.res).length,'materiales'],['comerciantes',D.tra.length,'comerciantes'],['mapa',D.mk.length,'puntos en el mapa'],['barcos',D.ships.length,'cascos'],['armas',D.wep.length,'armas'],['misiones',D.mis.length,'actividades']];
+ m.innerHTML=`<section id="hero"><div class="mp"></div><svg class="rose" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="100" cy="100" r="92" stroke-width="1.500"/><circle cx="100" cy="100" r="74" stroke-width=".700"/>${[...Array(72)].map((_,i)=>`<path d="M100 8v${i%9?5:14}" stroke-width="${i%9?.8:2}" transform="rotate(${i*5} 100 100)"/>`).join('')}<g class="nd"><path d="M100 28l13 72h-26z" fill="#f0996b" stroke="none"/><path d="M100 172l13-72H87z" fill="currentColor" stroke="none" opacity=".650"/><circle cx="100" cy="100" r="5" fill="#04121a"/></g></svg>
+ <h1>Enciclopedia de Age of Water</h1><p>Busca un material, barco, arma, comerciante o casilla. Cada dato indica su fuente y si sigue vigente tras la actualización del 16 de diciembre de 2026.</p><div class="sbox" id="hs"></div>
+ <div class="chips">${[['tra:ama','Ama Diving Partnership'],['rec:fibra','Fibra'],['shp:burdockgunboat','Burdock'],['wep:to6','Lanzatorpedos VI']].map(x=>`<button class="chip" data-open="${x[0]}">${x[1]}</button>`).join('')}<button class="chip" data-go="energia">Calculadora de energía</button></div></section>
+ <div class="cnt">${cn.map(c=>`<a href="#${c[0]}">${ic(SEC.find(s=>s[0]===c[0])[2])}<span><b>${c[1]}</b><small>${c[2]}</small></span></a>`).join('')}</div>
+ ${ST.fav.length?`<section class="b"><h2>Tus favoritos</h2><div class="chips">${ST.fav.filter(refObj).map(r=>`<button class="chip" data-open="${r}">${esc(refObj(r).n)}</button>`).join('')}</div></section>`:''}
+ <section class="b"><h2>${hot.length>2?'Lo que más consultas':'Lo que más se pregunta en Steam'}</h2><div class="g">${(hot.length>2?hot:pop).map(recCard).join('')}</div></section>
+ <div class="two"><section><h2>Últimas actualizaciones</h2><div class="p"><ul class="tl">${D.up.slice(0,6).map(u=>`<li><time>${u[0].split('-').reverse().join('/')}</time><div><a href="${D.src[u[3]][3]}" target="_blank" rel="noopener">${esc(u[1])}</a><br><span class="sm">${esc(u[2])}</span></div></li>`).join('')}</ul></div></section>
+ <section><h2>Difíciles de conseguir</h2><div class="p"><ul class="tl">${[['quimicos','Dreadreaper: de 1000 a 20 000 por botín','O'],['tela','Talleres cardinales y zona L18','O'],['fibra','Museo (G16): 600 por visita','C'],['restotiburon','Armadas Atman y cofres junto a rocas','C'],['torpguia','Jefes, escuadrones y zonas peligrosas','O'],['atmanarma','Enemigos Atman de rangos III–V','O']].map(x=>`<li><span>${recIc(x[0],44)}</span><div>${lk('rec:'+x[0],D.res[x[0]].es)}<br><span class="sm">${dot(x[2])} ${x[1]}</span></div></li>`).join('')}</ul></div></section></div>
+ <section class="b"><h2>Rutas de farmeo con cifras confirmadas</h2><div class="sc"><table><tr><th>Ruta</th><th>Casillas</th><th>Resultado</th><th>Fiabilidad</th></tr>
+ <tr><td>Zonas a pie, sin competencia</td><td>${['pie0','pie1','pie2','pie7'].map(mkL).join(', ')}</td><td>400–600 unidades por zona cada 1 h 40 min</td><td>${bd('C')}</td></tr>
+ <tr><td>Ronda de los cuatro talleres</td><td>${['norte','este','sur','oeste'].map(t=>mkL(by(D.tra,t).mk)).join(', ')}</td><td>Compra de seis recursos de nivel 2</td><td>${bd('O')}</td></tr>
+ <tr><td>Armadas Atman</td><td>${['arm1','arm2','arm3','arm5'].map(mkL).join(', ')}</td><td>Trofeos a 750 medallones por unidad</td><td>${bd('O')}</td></tr>
+ <tr><td>Dreadreaper</td><td>${mkL('uni1')}, ${mkL('uni2')}</td><td>1000–20 000 residuos químicos cada 30 min</td><td>${bd('O')}</td></tr></table></div></section>
+ <section class="b"><h2>Un barco para cada rango</h2><p class="sm">Selección por facilidad para conseguirlos y uso, no una clasificación oficial.</p><div class="g">${['njordboat','scorpenatorpedoboat','walrustugboat','anchovytrawler','burdockgunboat'].map(i=>shipCard(by(D.ships,i))).join('')}</div></section>
+ <section class="b"><h2>Novedades de la enciclopedia</h2><div class="p"><ul><li>Localizada ${lk('tra:ama','Ama Diving Partnership')} en la casilla I6.</li><li>Añadidos lanzatorpedos, grúas de reparación y los 13 tripulantes de diciembre de 2026.</li><li>Corregidas las casillas del borde norte, que el mapa original rotula mal.</li><li>Confirmado por el desarrollador: en línea, las existencias de los comerciantes son comunes a todos.</li></ul></div></section>`;
+ searchBox($('#hs'),'Ej.: Fibra, Burdock, Motel, K10…','hq')},
+recursos(m){const f=flt('rec',{q:'',tipo:'',met:'',fav:false});const ME={recoleccion:'Recolección',dragado:'Dragado',combate:'Combate',desmontaje:'Desmontaje',comercio:'Comercio',fabricacion:'Fabricación'};
+ const T=[...new Set(Object.values(D.res).map(r=>r.tipo))];
+ m.innerHTML=head('Materiales y recursos','Dónde conseguir, comprar y vender cada material.','Precios: wiki, agosto de 2026.')+legend()+`<div class="fil"><label>Nombre<input id="rq" data-f="rec.q" value="${esc(f.q)}" placeholder="Español o inglés"></label><label>Tipo<select id="rt" data-f="rec.tipo">${opt([['','Todos'],...T.map(t=>[t,t])],f.tipo)}</select></label><label style="display:flex;gap:9px;align-items:center;min-height:42px"><input type="checkbox" id="rf" data-f="rec.fav" ${f.fav?'checked':''}> Solo favoritos</label></div><div class="chips" style="margin-bottom:18px">${Object.entries(ME).map(([k,v])=>`<button class="chip" aria-pressed="${f.met===k}" data-tg="rec.met:${k}">${v}</button>`).join('')}</div><div id="list" class="g"></div>`;
+ const L=Object.keys(D.res).filter(i=>{const r=D.res[i];return(!f.q||norm(r.es+r.en).includes(norm(f.q)))&&(!f.tipo||r.tipo===f.tipo)&&(!f.met||r.met.includes(f.met))&&(!f.fav||ST.fav.includes('rec:'+i))});
+ $('#list').innerHTML=L.map(recCard).join('')||'<p class="empty">Ningún material cumple esos filtros.</p>'},
+comerciantes(m){const f=flt('tra',{q:'',cl:'',v:'',pend:false}),CL=[...new Set(D.tra.map(t=>t.cl))],vend=Object.keys(D.res).filter(i=>trPr(i).some(x=>x.s||x.o));
+ const L=D.tra.filter(t=>(!f.q||norm(t.es+t.en).includes(norm(f.q)))&&(!f.cl||t.cl===f.cl)&&(!f.v||t.ofi.includes(f.v)||t.pr.some(p=>p[0]===f.v&&p[2]))&&(!f.pend||!ST.chk.includes(t.id)));
+ m.innerHTML=head('Comerciantes','Precios en corchos, ubicación y existencias.','Tabla de la wiki: agosto de 2026.')+
+ `<div class="two"><div class="p"><h2>Dónde está Ama Diving Partnership</h2><p>En la casilla <b style="color:var(--tq)">I6</b>, casi sobre el cruce de las líneas I/J y 6/7, dentro del «Diver’s protectorate». Su nombre aparece rotulado en el propio mapa del juego, con icono de comercio.</p><p>Está dos casillas al este de Motel y unas tres al noroeste de Tres Ballenas.</p><p><button class="btn k" data-map="poi12">${ic('mapa')} Verla en el mapa</button> <button class="btn" data-open="tra:ama">Ficha completa</button></p></div>
+ <div class="p"><h2>Cómo funcionan las existencias</h2>${fact([['En línea, los artículos de los comerciantes se comparten entre todos los jugadores. Si otro lo compra antes, tú ves cero.','O','dev16'],['En el modo sin conexión no se comparten.','O','dev16'],['Se reponen solas, y desde junio de 2024 con más frecuencia.','O','n240618'],['Lo que venden los jugadores no pasaba al inventario en 2024.','A','tTrade'],['El intervalo de reposición no está publicado.','P','n240618']])}</div></div>
+ <div class="fil" style="margin-top:22px"><label>Nombre<input id="tq" data-f="tra.q" value="${esc(f.q)}"></label><label>Tipo<select id="tc" data-f="tra.cl">${opt([['','Todos'],...CL.map(c=>[c,c])],f.cl)}</select></label><label>Que venda<select id="tv" data-f="tra.v">${opt([['','Cualquier cosa'],...vend.map(i=>[i,D.res[i].es])],f.v)}</select></label><label style="display:flex;gap:9px;align-items:center;min-height:42px"><input type="checkbox" id="tp" data-f="tra.pend" ${f.pend?'checked':''}> Sin comprobar</label></div>
+ <div class="g">${L.map(t=>{const k=by(D.mk,t.mk),s=[...t.ofi,...t.pr.filter(p=>p[2]).map(p=>p[0])];return`<article class="card">${favB('tra:'+t.id)}<button class="op" data-open="tra:${t.id}"><span class="row"><b style="font:600 30px/1 var(--h);color:var(--tq);min-width:52px">${esc(k?.q||'?')}</b><span><h3>${esc(t.es)}</h3><small>${esc(t.en)} · ${esc(t.cl)}</small></span></span><span class="in" style="padding-top:0"><small>${s.length?'Vende: '+[...new Set(s)].slice(0,5).map(i=>esc(D.res[i].es.toLowerCase())).join(', ')+(new Set(s).size>5?'…':''):t.pr.length?`${t.pr.length} precios documentados`:'Sin precios documentados'}</small>${ST.chk.includes(t.id)?'<br><small style="color:var(--tq)">Comprobado por ti</small>':''}</span></button></article>`}).join('')||'<p class="empty">Ningún comerciante cumple esos filtros.</p>'}</div>
+ <section class="b"><h2>Tabla de precios</h2><p class="sm">En turquesa, lo que la wiki marca a la venta. El resto se interpreta como lo que paga el comerciante.</p><div class="sc" style="max-height:70vh;overflow:auto"><table><tr><th style="position:sticky;top:0">Material</th>${D.tra.filter(t=>t.pr.length).map(t=>`<th class="n" style="position:sticky;top:0">${esc(t.en.replace(' Workshop',' W.').replace(' Diving Partnership','').replace(' Trader','').replace(' Bar',''))}</th>`).join('')}</tr>${Object.keys(D.res).filter(i=>D.tra.some(t=>t.pr.some(p=>p[0]===i))).map(i=>`<tr><td>${recL(i)}</td>${D.tra.filter(t=>t.pr.length).map(t=>{const p=t.pr.find(p=>p[0]===i);return`<td class="n" ${p&&p[2]?'style="color:var(--tq);font-weight:600"':''}>${p?esc(p[1]):''}</td>`}).join('')}</tr>`).join('')}</table></div></section>`},
+mapa(m){mapView(m)},
+barcos(m){const f=flt('shp',{rk:5,tp:'',vel:'',hp:'',desp:'',ene:false,sort:'hp',q:''}),A=f.rk==='all'?D.ships:D.ships.filter(s=>s.rk==f.rk);
+ const TP=[...new Set(D.ships.map(s=>s.tp))].sort();
+ const L=A.filter(s=>(!f.q||norm(s.en+s.es).includes(norm(f.q)))&&(!f.tp||s.tp===f.tp)&&(!f.vel||s.st.vel[0]>=+f.vel)&&(!f.hp||s.st.hp[0]>=+f.hp)&&(!f.desp||s.st.desp[0]>=+f.desp)&&(!f.ene||s.st.ene[0]!=null)).sort((a,b)=>f.sort==='en'?a.en.localeCompare(b.en):b.st[f.sort][0]-a.st[f.sort][0]);
+ const mx=k=>Math.max(...L.map(s=>s.st[k][0]),1);
+ m.innerHTML=head('Barcos y cascos','Los 54 cascos documentados, con sus puntos de abordaje.','Estadísticas: wiki de enero de 2025 corregida con notas oficiales.')+legend()+
+ `<div style="margin:18px 0 4px">${rankTabs('shp.rk',f.rk,[[1,'Rango I'],[2,'Rango II'],[3,'Rango III'],[4,'Rango IV'],[5,'Rango V'],['all','Todos'],['old','Nombres antiguos']])}</div>`+
+ (f.rk==='old'?`<div class="note"><p>Estos nombres salen en la guía de Steam de abril de 2024 y no existen con ese nombre en la wiki ni en el mapa. Algunos pueden ser cascos renombrados, pero ninguna fuente lo confirma. «Mariana» también aparece en S4, como el Seiner 300.</p></div><div class="sc"><table><tr><th>Nombre</th><th>Rango</th><th>Casilla en 2024</th><th>Fiabilidad</th></tr>${D.old.map(o=>`<tr><td>${esc(o[0])}</td><td>${typeof o[1]==='number'?RN[o[1]]:'IV y V'}</td><td>${esc(o[2]||'Sin indicar')}</td><td>${bd('P')}</td></tr>`).join('')}</table></div>`:
+ `<div class="fil"><label>Nombre<input id="sq" data-f="shp.q" value="${esc(f.q)}"></label><label>Tipo<select id="st" data-f="shp.tp">${opt([['','Todos'],...TP.map(t=>[t,t])],f.tp)}</select></label><label>Velocidad mínima<input type="number" id="sv" data-f="shp.vel" value="${f.vel}"></label><label>Resistencia mínima<input type="number" id="sh" data-f="shp.hp" value="${f.hp}"></label><label>Capacidad mínima<input type="number" step="10000" id="sd" data-f="shp.desp" value="${f.desp}"></label><label>Ordenar por<select id="so" data-f="shp.sort">${opt([['hp','Resistencia'],['vel','Velocidad'],['desp','Desplazamiento'],['pot','Potencia'],['en','Nombre']],f.sort)}</select></label><label style="display:flex;gap:9px;align-items:center;min-height:42px"><input type="checkbox" id="se" data-f="shp.ene" ${f.ene?'checked':''}> Energía confirmada</label></div>
+ <div class="g">${L.map(shipCard).join('')||'<p class="empty">Ningún barco cumple esos filtros.</p>'}</div>
+ ${L.length>1?`<section class="b"><h2>Comparativa${f.rk==='all'?'':' del rango '+RN[f.rk]}</h2><p class="sm">Rayado: dato de la wiki sin revisión oficial posterior. Resistencia base, sin revestimiento.</p><div class="two">${[['hp','Resistencia'],['vel','Velocidad'],['desp','Desplazamiento']].map(([k,n])=>`<div class="p"><h3 style="margin-bottom:10px">${n}</h3>${[...L].sort((a,b)=>b.st[k][0]-a.st[k][0]).slice(0,20).map(s=>`<div class="bar"><span>${lk('shp:'+s.id,s.en.replace(/ (Torpedo Boat|Patrol Boat|Trawler|Tugboat|Boat)$/,''))}</span><i><b class="${s.st[k][1]}" style="width:${s.st[k][0]/mx(k)*100}%"></b></i><span>${nf(s.st[k][0])}</span></div>`).join('')}</div>`).join('')}</div></section>`:''}`)},
+armas(m){const f=flt('wep',{rk:'all',fam:'',q:'',st:'dmg'}),L=D.wep.filter(w=>(f.rk==='all'||w.rk==f.rk)&&(!f.fam||w.fam===f.fam)&&(!f.q||norm(w.n+w.en).includes(norm(f.q)))),fa=D.fam.find(x=>x[0]===f.fam);
+ const num=v=>typeof v==='number'?v:parseFloat(String(v).replace(/[^\d,.]/g,'').replace(',','.'))||0;
+ m.innerHTML=head('Armas','Impacto y explosión van siempre por separado.','Nivel VI y torpedos: notas oficiales. Niveles I–V: wiki de 2024.')+legend()+
+ `<div class="note"><p><b>Cuidado con los niveles I a V.</b> Solo hay cifras de julio de 2024. Storm Tuning (junio de 2025) y las notas de agosto las cambiaron, pero solo publicaron el detalle del nivel VI. Sirven para comparar entre sí, no como valor actual.</p></div>
+ ${rankTabs('wep.rk',f.rk,[['all','Todos'],...[1,2,3,4,5,6,7].map(r=>[r,'Nivel '+RN[r]])])}<div class="chips" style="margin:12px 0">${D.fam.map(x=>`<button class="chip" aria-pressed="${f.fam===x[0]}" data-tg="wep.fam:${x[0]}">${esc(x[1])}</button>`).join('')}</div><div class="fil" style="max-width:420px"><label>Nombre<input id="wq" data-f="wep.q" value="${esc(f.q)}"></label></div>${fa?`<p>${esc(fa[2])} <span class="src">(${src(fa[3])})</span></p>`:''}
+ <div class="g">${L.map(w=>`<article class="card">${favB('wep:'+w.id)}<button class="op" data-open="wep:${w.id}"><span class="row">${at(w.img,76,RN[w.rk])}<span><h3>${esc(w.n)}</h3><small>${esc(D.fam.find(x=>x[0]===w.fam)[1])} · nivel ${RN[w.rk]}</small></span></span><span class="in" style="padding-top:0;display:grid;gap:3px;font-size:15px">${WF.filter(([k])=>w.st[k]&&['dmg','spl','eps','rel'].includes(k)).map(([k,n])=>`<span style="display:flex;gap:8px;align-items:center">${dot(w.st[k][1])}<span class="sm" style="flex:1">${n}</span>${nf(w.st[k][0])}</span>`).join('')||'<small>Estadísticas sin publicar</small>'}</span></button></article>`).join('')||'<p class="empty">Ningún arma cumple esos filtros.</p>'}</div>
+ <section class="b"><h2>Evolución por nivel</h2><div class="fil" style="max-width:420px"><label>Estadística<select id="ws" data-f="wep.st">${opt(WF.filter(([k])=>!['rng','disp','rad'].includes(k)),f.st)}</select></label></div><div class="two">${D.fam.filter(x=>(!f.fam||x[0]===f.fam)&&x[0]!=='es').map(x=>{const a=D.wep.filter(w=>w.fam===x[0]&&w.st[f.st]);if(!a.length)return'';const mx=Math.max(...a.map(w=>num(w.st[f.st][0])));return`<div class="p"><h3 style="margin-bottom:8px">${esc(x[1])}</h3>${a.map(w=>`<div class="bar"><span>${lk('wep:'+w.id,'Nivel '+RN[w.rk])}</span><i><b class="${w.st[f.st][1]}" style="width:${num(w.st[f.st][0])/mx*100}%"></b></i><span>${nf(w.st[f.st][0])}</span></div>`).join('')}</div>`}).join('')}</div></section>`},
+blindajes(m){const f=flt('arm',{fam:''}),L=D.arm.filter(a=>!f.fam||a.fam===f.fam),M=D.arm.filter(a=>a.m);
+ m.innerHTML=head('Blindajes y escudos','Se montan en los costados y absorben daño antes que el casco.','Masas: nota del 16/12/2026.')+legend()+
+ `<div class="two" style="margin-top:18px"><div class="p"><h2>Peso por protección</h2>${M.map(a=>`<div class="bar"><span>${lk('arm:'+a.id,a.es.replace('Protección ','').replace('de ','').replace(/^./,c=>c.toUpperCase()))}</span><i><b style="width:${a.m/2100*100}%"></b></i><span>${nf(a.m)}</span></div>`).join('')}<p class="sm">Antes de diciembre, la madera V pesaba 2500, el plástico V 1880 y el metal V 3130.</p></div>
+ <div class="p"><h2>Qué cambió</h2>${fact([['Una protección fabricada tiene entre ×1,0 y ×2,0 de la integridad básica. Antes podía salir peor (×0,6).','O','n1216'],['Su masa nunca supera la básica.','O','n1216'],['Las de plástico II–V y las Longinos, Comando, Hefesto y mercader se reparan con 4 unidades de recurso.','O','n1216'],['Desde agosto de 2025 puedes fijar su prioridad de reparación aparte.','O','n250821'],['Plástico V pesa la cuarta parte que metal V: es la opción ligera para barcos rápidos.','O','n1216']])}<h3 style="margin:18px 0 8px">Revestimiento del casco</h3><div class="sc"><table><tr><th>Material</th><th>Resistencia</th><th>Velocidad</th><th>Masa</th></tr><tr><td>Plástico</td><td>base</td><td>+25 %</td><td>−40 %</td></tr><tr><td>Madera</td><td>+60 %</td><td>—</td><td>—</td></tr><tr><td>Metal</td><td>+180 %</td><td>−25 %</td><td>+10 %</td></tr></table></div></div></div>
+ <p class="sm" style="margin-top:14px">La resistencia y cobertura de cada pieza no están publicadas. Los escudos de trofeo se consiguen abordando: abre la ficha para ver dónde.</p>
+ <div class="chips" style="margin:14px 0 18px">${['Madera','Plástico','Metal','Trofeo'].map(x=>`<button class="chip" aria-pressed="${f.fam===x}" data-tg="arm.fam:${x}">${x}</button>`).join('')}</div>
+ <div class="g" style="--w:240px">${L.map(a=>`<article class="card">${favB('arm:'+a.id)}<button class="op" data-open="arm:${a.id}"><span class="row">${at(a.img,64,ini(a.fam)+(a.lv?' '+RN[a.lv]:''))}<span><h3>${esc(a.es)}</h3><small>${esc(a.fam)}${a.lv?' · nivel '+RN[a.lv]:''}${a.m?' · '+nf(a.m)+' de masa':''}</small></span></span></button></article>`).join('')}</div>`},
+energia(m){const CA=[...new Set(D.comp.map(c=>c.cat))];
+ m.innerHTML=head('Motores y energía','Consumo y producción tras el rebalanceo de diciembre de 2026.','')+legend()+`<section class="b"><h2>Calculadora de energía</h2><div class="p"><div class="fil" style="margin-top:0"><label>Energía del casco<input type="number" id="eh" data-en="hull" value="${ST.en.hull??213}"></label><label>Bonificación de cabinas (%)<input type="number" id="eb" data-en="bonus" value="${ST.en.bonus??0}"></label></div><p class="sm">213 es la Burdock. Mira la tuya en el astillero. La bonificación solo se aplica a generadores normales, no a los eólicos.</p><div class="g" style="--w:245px" id="elist"></div><div id="eres" style="margin-top:16px"></div></div></section>
+ ${CA.map(c=>`<section class="b"><h2>${esc(c)}</h2><div class="sc"><table><tr><th></th><th>Componente</th><th class="n">Rango</th><th class="n">Energía</th><th class="n">Antes</th><th>Otros datos</th></tr>${D.comp.filter(x=>x.cat===c).map(x=>`<tr><td style="width:64px">${at(x.img,44,x.rk?RN[x.rk]:'')}</td><td>${lk('cmp:'+x.id,x.es)}<br><span class="sm">${esc(x.en)}</span></td><td class="n">${x.rk?RN[x.rk]:'—'}</td><td class="n" style="color:${x.e>0?'var(--tq)':x.e<0?'var(--rust)':'var(--mut)'}">${x.e==null?'—':(x.e>0?'+':'')+nf(x.e)}</td><td class="n">${x.eb==null?'—':(x.eb>0?'+':'')+nf(x.eb)}</td><td class="sm">${x.x.length?x.x.map(y=>esc(y[0]+': '+y[1])).join('<br>'):'Sin datos publicados'}</td></tr>`).join('')}</table></div></section>`).join('')}`;
+ const E=[...D.comp.filter(c=>c.e!=null).map(c=>({id:c.id,n:c.es,e:c.e,g:c.cat==='Generador'})),...['ca6','gl6','mg6','fl6','ro6'].map(i=>{const w=by(D.wep,i);return{id:i,n:w.n,e:-w.st.con[0],old:w.st.con[2]==='storm'}})];
+ $('#elist').innerHTML=E.map(x=>`<label style="display:flex;gap:10px;align-items:center;font-size:15px"><input class="q" type="number" min="0" id="en_${x.id}" data-en="${x.id}" value="${ST.en[x.id]||''}" placeholder="0"><span>${esc(x.n)}<br><span class="sm">${x.e>0?'+':''}${nf(x.e)}${x.old?' (jun. 2025)':''}</span></span></label>`).join('');
+ W.enCalc=()=>{const b=1+(+ST.en.bonus||0)/100;let p=+(ST.en.hull??213)||0,c=0;E.forEach(x=>{const n=+ST.en[x.id]||0;if(x.e>0)p+=n*x.e*(x.g?b:1);else c-=n*x.e});const d=p-c,mx=Math.max(p,c,1);$('#eres').innerHTML=`<div class="bar"><span>Producción</span><i><b style="width:${p/mx*100}%"></b></i><span>${nf(p)}</span></div><div class="bar"><span>Consumo fijo</span><i><b class="A" style="width:${c/mx*100}%"></b></i><span>${nf(c)}</span></div><p style="font:600 25px var(--h);color:${d<0?'var(--rust)':'var(--tq)'};margin:8px 0 0">${d<0?'Faltan':'Sobran'} ${nf(Math.abs(d))} de energía</p><p class="sm">No incluye el gasto por disparo ni el impulso.</p>`};W.enCalc()},
+equipo(m){const f=flt('eq',{cat:''}),CA=[...new Set(D.eq.map(c=>c.cat))];
+ m.innerHTML=head('Equipamiento y módulos','Dragas, cabinas, bases de torreta y otros módulos de cubierta.','')+`<div class="chips" style="margin-bottom:18px">${CA.map(c=>`<button class="chip" aria-pressed="${f.cat===c}" data-tg="eq.cat:${c}">${esc(c)}</button>`).join('')}</div>${CA.filter(c=>!f.cat||f.cat===c).map(c=>`<section class="b" style="margin-top:0"><h2>${esc(c)}</h2><div class="g">${D.eq.filter(x=>x.cat===c).map(x=>`<article class="card">${favB('eq:'+x.id)}<button class="op" data-open="eq:${x.id}"><span class="row">${at(x.img,64,ini(x.es))}<span><h3>${esc(x.es)}</h3><small>${x.x[0]?esc(x.x[0][0]+': '+x.x[0][1]):x.notes[0]?esc(x.notes[0][0]):D.drops[x.img]?`Sale en ${new Set(D.drops[x.img].map(d=>d[0])).size} puntos del mapa`:esc(x.en)}</small></span></span></button></article>`).join('')}</div></section>`).join('')}
+ <section class="b"><h2>Consumibles</h2><div class="g">${Object.keys(D.res).filter(i=>D.res[i].tipo==='Consumible').map(recCard).join('')}</div></section>`},
+fabricacion(m){calcView(m)},
+farmeo(m){m.innerHTML=head('Farmeo y progresión','Once guías con el método más rápido documentado.','')+
+ `<section class="b" style="margin-top:0"><h2>Orden recomendado</h2><p class="sm">Propuesta propia a partir de los niveles de capitán y de los puntos de abordaje conocidos.</p><div class="sc"><table><tr><th>Rango</th><th>Nivel de capitán</th><th>Casco objetivo</th><th>Dónde</th><th>Qué farmear</th></tr>
+ <tr><td>I</td><td>1–6</td><td>${lk('shp:sonjalongboat','Sonja')} o ${lk('shp:njordboat','Njord')}</td><td>Misión del carpintero naval</td><td>Hierro y madera al norte de Tres Ballenas; guarda el lastre</td></tr>
+ <tr><td>II</td><td>7–14</td><td>${lk('shp:strutpilotboat','Strut')} o ${lk('shp:liverpool','Liverpool')}</td><td>${mkL('fpi15')} en solitario; 300 explosivos</td><td>Explosivos y experiencia en ${mkL('fpi11')}</td></tr>
+ <tr><td>III</td><td>15–19</td><td>${lk('shp:walrustugboat','Walrus')} o ${lk('shp:limousine','Limousine')}</td><td>${mkL('fra1')} o ${mkL('fpi10')}; 500 explosivos</td><td>Zonas a pie y residuos químicos</td></tr>
+ <tr><td>IV</td><td>20–26</td><td>${lk('shp:anchovytrawler','Anchovy')} o ${lk('shp:corsair','Corsair')}</td><td>${mkL('fpi5')}; 700 explosivos</td><td>Piezas de arma en ${mkL('fpi5')}</td></tr>
+ <tr><td>V</td><td>27+</td><td>${lk('shp:burdockgunboat','Burdock')}, luego ${lk('shp:graspTugboat'.toLowerCase(),'Grasp')} o ${lk('shp:torpedoboatmidori','Midori')}</td><td>${mkL('fpi9')}, ${mkL('arm1')}, ${mkL('arm5')}</td><td>Armadas Atman y Dreadreaper</td></tr></table></div></section>
+ <section class="b"><h2>Zonas de combate a pie</h2><p class="sm">Las cantidades son fijas y la recarga (1 h 40 min) es individual. <span class="src">(${src('gF')})</span></p><div class="sc"><table><tr><th>Casilla</th><th>Zona</th><th>Recompensa</th></tr>${D.foot.map((x,i)=>`<tr><td>${mkL('pie'+i)}</td><td>${esc(x[1])}<br><span class="sm">${esc(x[0])}</span></td><td>${esc(x[2])}</td></tr>`).join('')}</table></div></section>
+ ${D.gui.map(g=>`<details class="p" style="margin:12px 0"><summary style="cursor:pointer;display:flex;gap:12px;align-items:center">${recIc(g.rec,44)}<h3>${esc(g.t)}</h3></summary><div style="padding-top:10px">${guiB(g)}</div></details>`).join('')}`},
+tripulacion(m){let a=0;m.innerHTML=head('Tripulación','Hasta 12 miembros permanentes, capitán incluido.','Reclutamiento: nota del 16/12/2026. Árboles: wiki de 2024–2025.')+legend()+
+ `<section class="b"><h2>Personajes</h2><div class="sc"><table><tr><th>Nombre</th><th>Perfil</th><th>Dónde</th><th>Cómo se une</th><th>Fuente</th></tr>${D.crew.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td>${dot(c[4])} <span class="src">${src(c[5])}</span></td></tr>`).join('')}</table></div><p class="sm" style="margin-top:10px">Puedes dar permiso en tierra y volver a reclutar sin perder nivel ni habilidades, salvo al capitán y a Kitty.</p></section>
+ <section class="b"><h2>Qué habilidades subir</h2><div class="two">${D.skp.map(s=>`<div class="p"><h3 style="margin-bottom:8px">${esc(s[0])}</h3><ul>${s[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="src" style="margin:10px 0 0">${s[2].map(x=>dot(x[0])+' '+src(x[1])).join(' · ')}</p></div>`).join('')}</div></section>
+ <section class="b"><h2>Según el barco y el armamento</h2><p class="sm">Recomendación propia, basada en los árboles de habilidades.</p><div class="sc"><table><tr><th>Barco</th><th>Armas</th><th>Tripulación</th></tr>${D.crr.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</table></div></section>
+ <section class="b"><h2>Experiencia por nivel</h2><p class="sm">${dot('A')} Wiki, noviembre de 2024.</p><div class="fil" style="max-width:460px"><label>Nivel actual<input type="number" id="x1" min="1" max="40" value="1"></label><label>Nivel objetivo<input type="number" id="x2" min="1" max="40" value="27"></label></div><p id="xr" style="font:600 25px var(--h);color:var(--tq)"></p></section>`;
+ const c=()=>{const x=+$('#x1').value||1,y=+$('#x2').value||1;$('#xr').textContent=y>x?nf(D.xp.slice(x,y).reduce((s,v)=>s+v,0))+' de experiencia':'Elige un nivel objetivo mayor'};$('#x1').oninput=$('#x2').oninput=c;c()},
+misiones(m){const f=flt('mis',{g:''}),G=[...new Set(D.mis.map(x=>x[0]))];
+ m.innerHTML=head('Misiones y actividades','Ordenadas por progresión y dificultad.','La dificultad es una valoración propia.')+`<div class="chips">${G.map(g=>`<button class="chip" aria-pressed="${f.g===g}" data-tg="mis.g:${g}">${g}</button>`).join('')}</div>
+ ${G.filter(g=>!f.g||f.g===g).map(g=>`<section class="b"><h2>${g}</h2><div class="g" style="--w:320px">${D.mis.filter(x=>x[0]===g).map(x=>`<article class="p"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><h3>${esc(x[2])}</h3>${dif(x[1])}</div><p class="sm" style="margin:4px 0 8px">${esc(x[3])}</p><p>${esc(x[4])}</p><p style="color:var(--tq)">${esc(x[5])}</p><p class="src" style="margin:0">${x[6].map(src).join('; ')}</p></article>`).join('')}</div></section>`).join('')}
+ <section class="b"><h2>Trofeos Atman</h2><div class="p"><p>${esc(D.atm)}</p><p class="src" style="margin:0">${bd('O')} ${src('n1216')}; ${src('n250821')}</p></div></section>
+ <section class="b"><h2>Facciones y JcJ</h2><div class="sc"><table><tr><th>Facción</th><th>JcJ</th><th>Enemigos</th></tr><tr><td>Solitario</td><td>No</td><td>—</td></tr><tr><td>Vigilante (Ranger)</td><td>Sí</td><td>Mensajeros y piratas</td></tr><tr><td>Mensajero</td><td>Sí</td><td>Vigilantes y piratas</td></tr><tr><td>Pirata</td><td>Sí</td><td>Todos salvo los solitarios</td></tr><tr><td>Cazarrecompensas</td><td>Sí</td><td>Piratas</td></tr></table></div><p class="src" style="margin-top:8px">${dot('C')} ${src('wFa')}. La wiki indica 24 horas de espera para cambiar de facción.</p></section>`},
+consejos(m){m.innerHTML=head('Consejos y estrategias','Lo útil que el juego no explica.','')+legend()+`<div class="two" style="margin-top:20px">${D.tips.map(t=>`<div class="p"><h2>${esc(t[0])}</h2>${fact(t[1])}</div>`).join('')}</div>`},
+fuentes(m){const G={O:'Notas y respuestas oficiales',C:'Comunidad, datos recientes',A:'Fuentes antiguas',P:'Sin consultar'};
+ m.innerHTML=head('Fuentes y actualizaciones','De dónde sale cada dato y qué falta por confirmar.','')+`<section class="b" style="margin-top:0"><h2>Niveles de fiabilidad</h2><div class="p"><dl class="kv" style="grid-template-columns:auto 1fr"><dt>${bd('O')}</dt><dd>Nota de parche o respuesta del desarrollador.</dd><dt>${bd('C')}</dt><dd>Wiki, mapa o hilos posteriores a 2025.</dd><dt>${bd('A')}</dt><dd>Anterior a los rebalanceos de 2025. Úsalo solo como orientación.</dd><dt>${bd('X')}</dt><dd>Calculado o estimado a partir de otros datos.</dd><dt>${bd('P')}</dt><dd>No hay ninguna fuente que lo confirme.</dd></dl></div></section>
+ <section class="b"><h2>Contradicciones y cómo se han resuelto</h2><div class="g" style="--w:380px">${D.ct.map(c=>`<article class="p"><h3 style="margin-bottom:8px">${esc(c[0])}</h3><p>${esc(c[1])}</p><p>${esc(c[2])}</p><p style="color:var(--tq)">${esc(c[3])}</p>${c[4]!=='—'?`<p class="sm">Pendiente: ${esc(c[4])}</p>`:''}<p class="src" style="margin:0">${c[5].map(src).join('; ')}</p></article>`).join('')}</div></section>
+ <section class="b"><h2>Datos sin verificar</h2><div class="p"><ul>${D.pe.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></section>
+ <section class="b"><h2>Historial del juego</h2><div class="p"><ul class="tl">${D.up.map(u=>`<li><time>${u[0].split('-').reverse().join('/')}</time><div><a href="${D.src[u[3]][3]}" target="_blank" rel="noopener">${esc(u[1])}</a><br><span class="sm">${esc(u[2])}</span></div></li>`).join('')}</ul></div></section>
+ ${Object.entries(G).map(([k,t])=>`<section class="b"><h2>${t}</h2><div class="sc"><table>${Object.values(D.src).filter(s=>s[2]===k).sort((a,b)=>b[1]<a[1]?-1:1).map(s=>`<tr><td style="white-space:nowrap">${esc(s[1])}</td><td><a href="${esc(s[3])}" target="_blank" rel="noopener">${esc(s[0])}</a></td></tr>`).join('')}</table></div></section>`).join('')}
+ <section class="b"><h2>Créditos</h2><p>Mapa base, marcadores e imágenes de barcos y objetos: repositorio de FordeD, licencia MIT. Las capturas proceden del cliente ruso. Tablas de la wiki de Fandom: licencia CC BY-SA. Arte y marcas del juego: Three Whales Studio y Gaijin Network. Esta es una guía de aficionados, sin relación con ellos.</p></section>`},
+datos(m){const L=Object.keys(ST.notes).filter(k=>ST.notes[k]);
+ m.innerHTML=head('Mis datos','Todo se guarda en este navegador.','')+`<div class="two"><div class="p"><h2>Favoritos</h2>${ST.fav.length?`<div class="chips">${ST.fav.filter(refObj).map(r=>`<button class="chip" data-open="${r}">${esc(refObj(r).n)}</button>`).join('')}</div>`:'<p class="sm">Pulsa la estrella de cualquier ficha para guardarla aquí.</p>'}</div>
+ <div class="p"><h2>Progreso</h2><p>${ST.vis.length} de ${D.mk.length} ubicaciones visitadas.</p><p>${ST.chk.length} de ${D.tra.length} comerciantes comprobados.</p></div></div>
+ <section class="b"><h2>Notas</h2>${L.length?L.map(k=>`<div class="p" style="margin-bottom:10px">${lk(k,refObj(k)?.n||k)}<p style="margin:6px 0 0;white-space:pre-wrap">${esc(ST.notes[k])}</p></div>`).join(''):'<p class="empty">Aún no has escrito notas. Cada ficha tiene un campo al final.</p>'}</section>
+ <section class="b"><h2>Copia de seguridad</h2><div class="p"><p>Copia este texto para llevar tus datos a otro navegador, o pega uno anterior y pulsa Importar.</p><label class="sr" for="bk">Copia</label><textarea id="bk" rows="5">${esc(JSON.stringify(ST))}</textarea><p style="margin-top:10px"><button class="btn" id="bc">Copiar</button> <button class="btn" id="bi">Importar</button> <button class="btn" id="bd">Borrar todo</button></p></div></section>`;
+ $('#bc').onclick=()=>{const t=$('#bk');t.select();(navigator.clipboard?.writeText(t.value)||Promise.reject()).then(()=>toast('Copiado')).catch(()=>{document.execCommand('copy');toast('Copiado')})};
+ $('#bi').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(!o||typeof o!=='object'||!Array.isArray(o.fav))throw 0;ST={...DEF,...o};save();toast('Datos importados');render()}catch(e){toast('El texto no es una copia válida')}};
+ const b=$('#bd');b.onclick=()=>{if(b.dataset.y){ST=JSON.parse(JSON.stringify({...DEF,fav:[],vis:[],chk:[],notes:{},own:{},need:{},rcp:[],calc:[],cs:[],cw:[],views:{},en:{}}));save();tray();render();toast('Datos borrados')}else{b.dataset.y=1;b.textContent='Pulsa otra vez para borrar'}}},
+comparar(m){const S=ST.cs.map(i=>by(D.ships,i)).filter(Boolean),A=ST.cw.map(i=>by(D.wep,i)).filter(Boolean);
+ const num=v=>typeof v==='number'?v:parseFloat(String(v).replace(/[^\d,.]/g,'').replace(',','.'))||0;
+ const tb=(L,R,k,o)=>`<div class="sc"><table><tr><th>Dato</th>${L.map(x=>`<th class="n">${lk(o+':'+x.id,x.n&&typeof x.n==='string'?x.n:x.en)}<br><button class="btn s" data-cmp="${k}:${x.id}">Quitar</button></th>`).join('')}</tr>${R.filter(([f])=>L.some(x=>x.st[f]&&x.st[f][0]!=null)).map(([f,n])=>{const v=L.map(x=>x.st[f]&&x.st[f][0]!=null?num(x.st[f][0]):null),low=['rel','eps','con','mass','masa','disp'].includes(f),vv=v.filter(x=>x!=null),best=low?Math.min(...vv):Math.max(...vv);return`<tr><td>${n}</td>${L.map((x,i)=>`<td class="n" ${v[i]===best&&vv.length>1&&f!=='masa'?'style="color:var(--tq);font-weight:600"':''}>${x.st[f]&&x.st[f][0]!=null?nf(x.st[f][0])+' '+dot(x.st[f][1]):'—'}</td>`).join('')}</tr>`}).join('')}</table></div>`;
+ m.innerHTML=head('Comparador','El mejor valor de cada fila va en turquesa.','')+legend()+`<section class="b"><h2>Barcos</h2><div class="fil" style="max-width:420px"><label>Añadir barco<select id="as" data-add="cs">${opt([['','Elige…'],...D.ships.map(s=>[s.id,RN[s.rk]+' · '+s.en])],'')}</select></label></div>${S.length?tb(S,STF,'cs','shp'):'<p class="empty">Elige hasta cuatro barcos.</p>'}</section><section class="b"><h2>Armas</h2><div class="fil" style="max-width:420px"><label>Añadir arma<select id="aw" data-add="cw">${opt([['','Elige…'],...D.wep.map(s=>[s.id,s.n])],'')}</select></label></div>${A.length?tb(A,WF,'cw','wep')+'<p class="sm" style="margin-top:8px">No compares un punto naranja con uno turquesa: son de versiones distintas del juego.</p>':'<p class="empty">Elige hasta cuatro armas.</p>'}</section>`}
+};
+/* ---------- fabricación ---------- */
+function calcView(m){const all=[...D.rec,...ST.rcp];if(!ST.calc.length)ST.calc=[{id:'to3',n:5}];const f=flt('calc',{best:true,raw:true});
+ const tot={},miss=new Set();const add=(i,n,dp=0)=>{if(i[0]==='@'){const r=recipe(i.slice(1));if(!r)return;if(r.part)miss.add(r.n);r.m.forEach(x=>add(x[0],x[1]*n,dp+1));return}const r=by(D.rec,i);if(f.raw&&r&&dp<6){(f.best||!r.alt?r.m:r.alt).forEach(x=>add(x[0],x[1]*n,dp+1))}else tot[i]=(tot[i]||0)+n};
+ ST.calc.forEach(l=>{const r=recipe(l.id);if(!r)return;if(r.part)miss.add(r.n);(f.best||!r.alt?r.m:r.alt).forEach(x=>add(x[0],x[1]*l.n,1))});
+ const N=Object.keys(ST.need).filter(i=>+ST.need[i]>0&&D.res[i]);
+ m.innerHTML=head('Fabricación y recetas','Calcula lo que te falta y guárdalo como lista pendiente.','')+`<div class="note"><p><b>Aviso.</b> No existe una base pública de recetas. Aquí están las que dan las notas oficiales y la comunidad; las incompletas lo indican. Puedes añadir las tuyas desde el juego y el cálculo las usará igual.</p></div>
+ <div class="two"><div class="p"><h2>Qué quieres fabricar</h2>${ST.calc.map((l,i)=>`<div style="display:flex;gap:8px;margin-bottom:8px"><label class="sr" for="cr${i}">Objeto</label><select id="cr${i}" data-ci="${i}">${opt(all.map(r=>[r.id,r.n+(r.part?' (incompleta)':'')]),l.id)}</select><label class="sr" for="cn${i}">Cantidad</label><input class="q" id="cn${i}" type="number" min="1" data-cn="${i}" value="${l.n}"><button class="x" data-cx="${i}" aria-label="Quitar">${ic('x')}</button></div>`).join('')}<p><button class="btn s" data-cadd>Añadir objeto</button></p>
+ <label style="display:flex;gap:10px;margin:6px 0"><input type="checkbox" id="cb" data-f="calc.best" ${f.best?'checked':''}> Tengo la receta mejorada de planchas (10 por unidad)</label><label style="display:flex;gap:10px"><input type="checkbox" id="cw" data-f="calc.raw" ${f.raw?'checked':''}> Descomponer hasta materia prima</label></div>
+ <div class="p"><h2>Materiales</h2>${miss.size?`<p class="sm">${dot('P')} Faltan los materiales comunes de: ${[...miss].map(esc).join(', ')}.</p>`:''}${Object.keys(tot).length?`<div class="sc"><table><tr><th>Material</th><th class="n">Total</th><th class="n">Tengo</th><th class="n">Faltan</th></tr>${Object.entries(tot).map(([i,n])=>`<tr><td>${recL(i)}</td><td class="n">${nf(n)}</td><td class="n"><label class="sr" for="o_${i}">Tengo</label><input class="q" id="o_${i}" type="number" min="0" data-own="${i}" data-re value="${ST.own[i]||''}" placeholder="0"></td><td class="n" style="font-weight:600;color:${n>(+ST.own[i]||0)?'var(--rust)':'var(--tq)'}">${nf(Math.max(0,n-(+ST.own[i]||0)))}</td></tr>`).join('')}</table></div><p style="margin-top:12px"><button class="btn k" data-savelist='${esc(JSON.stringify(tot))}'>Sumar a mi lista pendiente</button></p>`:'<p class="empty">Este objeto no tiene materiales publicados.</p>'}</div></div>
+ <section class="b"><h2>Mi lista pendiente</h2>${N.length?`<div class="sc"><table><tr><th>Material</th><th class="n">Necesito</th><th class="n">Tengo</th><th>Avance</th><th></th></tr>${N.map(i=>{const p=Math.min(100,(+ST.own[i]||0)/ST.need[i]*100);return`<tr><td>${recL(i)}</td><td class="n">${nf(+ST.need[i])}</td><td class="n"><label class="sr" for="p_${i}">Tengo</label><input class="q" id="p_${i}" type="number" min="0" data-own="${i}" data-re value="${ST.own[i]||''}" placeholder="0"></td><td style="min-width:120px"><div class="bar" style="grid-template-columns:1fr 48px;margin:0"><i><b style="width:${p}%"></b></i><span>${Math.round(p)} %</span></div></td><td><button class="btn s" data-nx="${i}">Quitar</button></td></tr>`}).join('')}</table></div>`:'<p class="empty">Vacía. Calcula algo arriba o fija una cantidad en la ficha de un material.</p>'}</section>
+ <section class="b"><h2>Añadir una receta del juego</h2><form class="p" id="rf"><div class="fil" style="margin-top:0"><label>Objeto<input id="rn" required placeholder="Ej.: Batería potente"></label></div><div class="g" style="--w:300px">${[0,1,2,3,4,5].map(i=>`<div style="display:flex;gap:8px"><label class="sr" for="ra${i}">Material ${i+1}</label><select id="ra${i}">${opt([['','Material…'],...Object.entries(D.res).map(([k,r])=>[k,r.es])],'')}</select><label class="sr" for="rb${i}">Cantidad ${i+1}</label><input class="q" id="rb${i}" type="number" min="1" placeholder="0"></div>`).join('')}</div><p style="margin:14px 0 0"><button class="btn">Guardar receta</button></p></form></section>
+ <section class="b"><h2>Todas las recetas</h2><div class="sc"><table><tr><th>Objeto</th><th>Materiales por unidad</th><th>Dónde se fabrica</th><th>Fiabilidad</th></tr>${all.map(r=>`<tr><td>${lk('rcp:'+r.id,r.n)}<br><span class="sm">${esc(r.cat)}</span></td><td>${r.m.map(x=>`${nf(x[1])} × ${recL(x[0])}`).join('<br>')||'—'}${r.part?'<br><span class="sm">Lista incompleta</span>':''}</td><td>${esc(r.ed||'—')}</td><td>${r.f?bd(r.f):`<button class="btn s" data-rx="${r.id}">Borrar</button>`}</td></tr>`).join('')}</table></div></section>`;
+ $('#rf').onsubmit=e=>{e.preventDefault();const M=[0,1,2,3,4,5].map(i=>[$('#ra'+i).value,+$('#rb'+i).value]).filter(x=>x[0]&&x[1]>0);if(!M.length)return toast('Añade al menos un material');const id='mia'+Date.now();ST.rcp.push({id,n:$('#rn').value.trim(),cat:'Receta propia',m:M,note:'Añadida por ti.'});ST.calc.push({id,n:1});save();render();toast('Receta guardada')}}
+/* ---------- mapa ---------- */
+let MS={k:0,x:0,y:0,sel:null,q:''};
+const SQ=(x,y)=>{const c=(x*256-1.54688)/11.59375,r=(y*256-1.53906)/11.70311;return c<0||r<0||c>=22||r>=22?'Fuera':'ABCDEFGHIJKLMNOPQRSTUV'[Math.floor(c)]+(Math.floor(r)+1)};
+function mapView(m){
+ if(!ST.mf)ST.mf=['com','tal','ase'];
+ m.innerHTML=head('Mapa y localizaciones',`${D.mk.length} puntos reales sobre el mapa del juego.`,'Datos: mapa de FordeD, agosto de 2025.')+`<div class="chips" style="margin-bottom:12px">${Object.keys(PRE).map(k=>`<button class="chip" data-pre="${k}">${k}</button>`).join('')}<button class="chip" data-pre="*">Todo</button><button class="chip" data-pre="">Nada</button></div>
+ <div id="mapv"><div class="p" id="mf"><label for="mq" class="sm">Casilla o nombre</label><input id="mq" value="${esc(MS.q)}" placeholder="I6, Motel, Burdock…"><p style="margin:10px 0 4px"><label class="c"><input type="checkbox" id="mhide" ${F.mh?'checked':''}> Ocultar visitados</label></p>${Object.entries(CAT).map(([k,c])=>`<label class="c"><input type="checkbox" data-mc="${k}" ${ST.mf.includes(k)?'checked':''}><span class="sw" style="background:${c[1]}">${ic(c[2])}</span><span>${c[0]}</span><span>${D.mk.filter(x=>x.c===k).length}</span></label>`).join('')}</div>
+ <div><div id="mbox" tabindex="0" aria-label="Mapa interactivo. Usa las flechas para moverte y + o − para ampliar"><div id="mi"></div><div id="mz"><button data-z="1.5" aria-label="Acercar">+</button><button data-z=".667" aria-label="Alejar">−</button><button data-z="0" aria-label="Ver entero">${ic('mapa')}</button></div><div id="mco">K10</div></div>
+ <p class="sm" style="margin-top:10px">Muchos asentamientos caen sobre una línea de la cuadrícula: por eso otras guías dan ±1 casilla. El verde rodea Tres Ballenas y otras ciudades seguras, y el morado los bordes; el significado exacto de los colores está pendiente de confirmar. <a href="https://forded.github.io/ageofwater-map.github.io/" target="_blank" rel="noopener">Abrir el mapa original</a>.</p></div></div>`;
+ const b=$('#mbox'),inn=$('#mi');
+ const ap=()=>{inn.style.transform=`translate(${MS.x}px,${MS.y}px) scale(${MS.k})`;inn.style.setProperty('--k',Math.min(1.15,.55+MS.k*.28)/MS.k)};
+ const lim=()=>{const w=b.clientWidth,h=b.clientHeight,s=1000*MS.k,p=.18*s;MS.x=Math.min(w/2+p,Math.max(w/2-s-p,MS.x));MS.y=Math.min(h/2+p,Math.max(h/2-s-p,MS.y))};
+ const zoom=(f,cx=b.clientWidth/2,cy=b.clientHeight/2)=>{const k=Math.min(7,Math.max(.3,MS.k*f)),r=k/MS.k;MS.x=cx-(cx-MS.x)*r;MS.y=cy-(cy-MS.y)*r;MS.k=k;lim();ap()};
+ const fit=()=>{MS.k=Math.min(b.clientWidth,b.clientHeight)/1000;MS.x=(b.clientWidth-1000*MS.k)/2;MS.y=(b.clientHeight-1000*MS.k)/2;ap()};
+ const draw=()=>{const q=norm(MS.q.trim()),is=/^[a-v]\d{1,2}$/.test(q);const L=D.mk.filter(k=>(q?(is?norm(k.q)===q:norm(k.t+' '+k.d+' '+k.ships.map(s=>by(D.ships,s).en).join(' ')).includes(q)):ST.mf.includes(k.c)||k.id===MS.sel)&&!(F.mh&&ST.vis.includes(k.id)));
+  inn.innerHTML=L.map(k=>`<button class="mk ${ST.vis.includes(k.id)?'v':''} ${k.id===MS.sel?'on':''}" style="left:${k.x*100}%;top:${k.y*100}%;--c:${CAT[k.c][1]}" data-m="${k.id}" title="${esc(k.t)} (${esc(k.q)})" aria-label="${esc(k.t)}, ${esc(k.q)}">${ic(CAT[k.c][2])}</button>`).join('');
+  if(q&&is){const c=q.charCodeAt(0)-97,r=+q.slice(1)-1;inn.insertAdjacentHTML('afterbegin',`<div style="position:absolute;left:${(1.54688+c*11.59375)/2.56}%;top:${(1.53906+r*11.70311)/2.56}%;width:${11.59375/2.56}%;height:${11.70311/2.56}%;border:2px solid var(--sand);background:rgba(236,208,127,.14);pointer-events:none"></div>`)}return L};
+ const focus=(x,y,k=2.6)=>{MS.k=k;MS.x=b.clientWidth/2-x*1000*k;MS.y=b.clientHeight/2-y*1000*k;ap()};
+ W.mapFocus=id=>{const k=by(D.mk,id);MS.sel=id;MS.q='';$('#mq').value='';if(!ST.mf.includes(k.c)){ST.mf.push(k.c);save();const e=$(`[data-mc="${k.c}"]`);if(e)e.checked=true}draw();focus(k.x,k.y)};
+ W.mapDraw=draw;draw();
+ if(MS.sel)W.mapFocus(MS.sel);else if(!MS.k)focus(.44,.4,Math.max(1.1,Math.min(b.clientWidth,900)/620));else{lim();ap()}
+ const P=new Map();let mv=0,pd=0;
+ b.onpointerdown=e=>{if(e.target.closest('#mz'))return;P.set(e.pointerId,[e.clientX,e.clientY]);mv=0;pd=0};
+ b.onpointermove=e=>{const r=b.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;$('#mco').textContent=SQ((px-MS.x)/MS.k/1000,(py-MS.y)/MS.k/1000);const o=P.get(e.pointerId);if(!o)return;
+  if(P.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];mv+=Math.abs(dx)+Math.abs(dy);if(mv>6){if(!b.classList.contains('dr')){b.classList.add('dr');b.setPointerCapture(e.pointerId)}MS.x+=dx;MS.y+=dy;lim();ap()}}
+  P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===2){const [p,q]=[...P.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pd)zoom(d/pd,(p[0]+q[0])/2-r.left,(p[1]+q[1])/2-r.top);pd=d;mv=9}};
+ b.onpointerup=b.onpointercancel=b.onpointerleave=e=>{P.delete(e.pointerId);pd=0;setTimeout(()=>b.classList.remove('dr'),0)};
+ b.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z){+z.dataset.z?zoom(+z.dataset.z):fit();return}const t=e.target.closest('[data-m]');if(t&&mv<=6){MS.sel=t.dataset.m;$$('.mk.on',b).forEach(x=>x.classList.remove('on'));t.classList.add('on');open_('map:'+MS.sel)}});
+ b.addEventListener('wheel',e=>{e.preventDefault();const r=b.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ b.onkeydown=e=>{const s={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(s){e.preventDefault();MS.x+=s[0];MS.y+=s[1];lim();ap()}else if(e.key==='+')zoom(1.4);else if(e.key==='-')zoom(.7)};
+ $('#mq').oninput=e=>{MS.q=e.target.value;MS.sel=null;const L=draw(),q=norm(MS.q.trim());if(/^[a-v]\d{1,2}$/.test(q))focus((1.54688+(q.charCodeAt(0)-96.5)*11.59375)/256,(1.53906+(+q.slice(1)-.5)*11.70311)/256);else if(L.length&&L.length<4)focus(L[0].x,L[0].y,2)};
+ $('#mhide').onchange=e=>{F.mh=e.target.checked;draw()};
+ $$('[data-mc]').forEach(c=>c.onchange=()=>{tog('mf',c.dataset.mc);draw()});
+ $$('[data-pre]').forEach(c=>c.onclick=()=>{const k=c.dataset.pre;ST.mf=k==='*'?Object.keys(CAT):k?[...PRE[k]]:[];MS.q='';MS.sel=null;$('#mq').value='';save();$$('[data-mc]').forEach(x=>x.checked=ST.mf.includes(x.dataset.mc));draw()})}
+/* ---------- navegación ---------- */
+let cur='';const nav=v=>{if(location.hash.slice(1)===v)render();else location.hash=v};
+function render(keep){const v=W[location.hash.slice(1)]&&!['enCalc','mapFocus','mapDraw'].includes(location.hash.slice(1))?location.hash.slice(1):'inicio',m=$('#main'),y=scrollY,a=document.activeElement,id=keep&&a&&m.contains(a)?a.id:null,ss=id&&a.selectionStart;
+ $$('#nav a').forEach(x=>x.getAttribute('href')==='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));$('#side').classList.remove('o');$('#scr').classList.remove('o');
+ W[v](m);m.insertAdjacentHTML('beforeend','<footer class="sm" style="margin-top:44px;padding-top:16px;border-top:1px solid var(--ln)">Proyecto comunitario independiente, sin afiliación ni respaldo de Three Whales Studio o Gaijin. <a href="https://github.com/kvroigtr-jpg/ageofwater-enciclopedia" target="_blank" rel="noopener">Código y datos en GitHub</a> · <a href="https://github.com/kvroigtr-jpg/ageofwater-enciclopedia/issues/new/choose" target="_blank" rel="noopener">Avisar de un error</a></footer>');document.title=(SEC.find(s=>s[0]===v)?.[1]||{datos:'Mis datos',comparar:'Comparador'}[v])+' · Enciclopedia Age of Water';
+ if(keep)scrollTo(0,y);else if(cur!==v)scrollTo(0,0);cur=v;if(id){const e=document.getElementById(id);if(e){e.focus({preventScroll:true});try{if(ss!=null)e.setSelectionRange(ss,ss)}catch(_){}}}}
+const tray=()=>{const n=ST.cs.length+ST.cw.length,t=$('#tray');t.hidden=!n;t.innerHTML=n?`<span>${n} en el comparador</span><button class="btn s k" data-go="comparar">Comparar</button>`:''};
+const goMap=id=>{MS.sel=id;$('#dlg').close();if(cur==='mapa')W.mapFocus(id);else nav('mapa')};
+$('#brand').innerHTML=`<svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="#35dcc4" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M20 7l4 13-4 13-4-13z" fill="#35dcc4" stroke="none"/><path d="M6 25c4-3 7-3 10 0s6 3 9 0 6-3 9 0" stroke="#f0996b"/></svg><span>Age of Water<small>Terminal del capitán</small></span>`;
+$('#nav').innerHTML=SEC.map(s=>`<a href="#${s[0]}">${ic(s[2])}<span>${s[1]}</span></a>`).join('')+`<a href="#comparar">${ic('tabla')}<span>Comparador</span></a><a href="#datos">${ic('estrella')}<span>Mis datos</span></a>`;
+$('#menu').innerHTML=ic('menu');$('#menu').onclick=()=>{$('#side').classList.add('o');$('#scr').classList.add('o')};$('#scr').onclick=()=>{$('#side').classList.remove('o');$('#scr').classList.remove('o')};
+searchBox($('#gs'),'Buscar en toda la enciclopedia','gq');
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t){if(e.target.id==='dlg')$('#dlg').close();return}const d=t.dataset;
+ if(d.fav){const on=tog('fav',d.fav);t.setAttribute('aria-pressed',on);if(t.classList.contains('x'))t.style.color=on?'var(--sand)':'';toast(on?'Guardado en favoritos':'Quitado de favoritos');$$(`.fav[data-fav="${CSS.escape(d.fav)}"]`).forEach(x=>x.setAttribute('aria-pressed',on))}
+ else if(d.open)open_(d.open);else if(d.map)goMap(d.map);
+ else if(d.mcat){ST.mf=[d.mcat];MS={...MS,sel:null,q:'',k:0};save();$('#dlg').close();nav('mapa')}
+ else if(d.go)nav(d.go);else if('close'in d)$('#dlg').close();else if('back'in d){const r=hist.pop();if(r)open_(r,false)}
+ else if(d.set||d.tg){const [p,v]=(d.set||d.tg).split(/:(.*)/),[a,b]=p.split('.');F[a][b]=d.tg&&F[a][b]===v?'':v;render(true)}
+ else if(d.cmp){const [k,i]=d.cmp.split(':');if(!ST[k].includes(i)&&ST[k].length>3)return toast('Máximo cuatro. Quita uno antes');toast(tog(k,i)?'Añadido al comparador':'Quitado del comparador');tray();if(cur==='comparar')render(true)}
+ else if(d.calc){ST.calc.push({id:d.calc,n:1});if(ST.calc.length===2&&ST.calc[0].id==='to3'&&ST.calc[0].n===5)ST.calc.shift();save();$('#dlg').close();nav('fabricacion')}
+ else if('cadd'in d){ST.calc.push({id:'plhierro',n:1});save();render(true)}else if(d.cx){ST.calc.splice(d.cx,1);save();render(true)}
+ else if(d.savelist){for(const [i,n] of Object.entries(JSON.parse(d.savelist)))ST.need[i]=(+ST.need[i]||0)+n;save();render(true);toast('Añadido a tu lista')}
+ else if(d.nx){delete ST.need[d.nx];save();render(true)}else if(d.rx){ST.rcp=ST.rcp.filter(r=>r.id!==d.rx);ST.calc=ST.calc.filter(c=>c.id!==d.rx);save();render(true)}});
+document.addEventListener('input',e=>{const d=e.target.dataset;
+ if(d.f){const [a,b]=d.f.split('.');F[a][b]=e.target.type==='checkbox'?e.target.checked:e.target.value;render(true)}
+ else if(d.note!=null){ST.notes[d.note]=e.target.value;if(!e.target.value)delete ST.notes[d.note];save()}
+ else if(d.en){ST.en[d.en]=e.target.value;save();W.enCalc()}
+ else if(d.need){e.target.value>0?ST.need[d.need]=+e.target.value:delete ST.need[d.need];save()}
+ else if(d.own&&!('re'in d)){ST.own[d.own]=+e.target.value||0;save()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+ if(d.vis){tog('vis',d.vis);if(cur==='mapa')W.mapDraw()}else if(d.chk){tog('chk',d.chk);if(cur==='comerciantes')render(true)}
+ else if(d.own&&'re'in d){ST.own[d.own]=+e.target.value||0;save();render(true)}
+ else if(d.ci!=null){ST.calc[d.ci].id=e.target.value;save();render(true)}else if(d.cn!=null){ST.calc[d.cn].n=Math.max(1,+e.target.value||1);save();render(true)}
+ else if(d.add&&e.target.value){const k=d.add;if(ST[k].includes(e.target.value))toast('Ya está en el comparador');else if(ST[k].length>3)toast('Máximo cuatro. Quita uno antes');else{ST[k].push(e.target.value);save()}tray();render(true)}});
+$('#dlg').addEventListener('close',()=>{if(cur==='fabricacion'||cur==='datos'||cur==='inicio')render(true)});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#gq').focus()}});
+addEventListener('hashchange',()=>render());
+tray();render();
+}
+</script>
+</body>
+</html>
